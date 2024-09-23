@@ -1127,7 +1127,7 @@ img{
     }
 
     .about__container{
-        column-gap: 5rem;
+        column-gap: 1rem;
     }
     .about__img{
         width: 350px;
