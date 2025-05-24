@@ -17,47 +17,44 @@
     <link rel="icon" type="image/x-icon" href="assets/img/yo.ico" />
     <title>ED-DAOU ISSAM || PORTFOLIO</title>
 </head>
-
 <body>
+    <!-- Language Switcher -->
+    <div style="position:fixed;top:1rem;right:1rem;z-index:999;">
+        <button id="lang-en" class="button button--small" style="margin-right:0.5rem;">EN</button>
+        <button id="lang-fr" class="button button--small">FR</button>
+    </div>
     <!--==================== HEADER ====================-->
     <header class="header" id="header">
         <nav class="nav container">
-            <a href="#" class="nav__logo">ED-DAOU M'hamed Issam</a>
+            <a href="#" class="nav__logo lang lang-en">ED-DAOU M'hamed Issam</a>
+            <a href="#" class="nav__logo lang lang-fr" style="display:none;">ED-DAOU M'hamed Issam</a>
             <div class="nav__menu" id="nav-menu">
                 <ul class="nav__list grid">
                     <li class="nav__item">
-                        <a href="#home" class="nav__link active-link">
-                            <i class="uil uil-estate nav__icon"></i> Home
-                        </a>
+                        <a href="#home" class="nav__link active-link lang lang-en"><i class="uil uil-estate nav__icon"></i> Home</a>
+                        <a href="#home" class="nav__link active-link lang lang-fr" style="display:none;"><i class="uil uil-estate nav__icon"></i> Accueil</a>
                     </li>
                     <li class="nav__item">
-                        <a href="#about" class="nav__link">
-                            <i class="uil uil-user nav__icon"></i> About
-                        </a>
+                        <a href="#about" class="nav__link lang lang-en"><i class="uil uil-user nav__icon"></i> About</a>
+                        <a href="#about" class="nav__link lang lang-fr" style="display:none;"><i class="uil uil-user nav__icon"></i> À propos</a>
                     </li>
                     <li class="nav__item">
-                        <a href="#skills" class="nav__link">
-                            <i class="uil uil-file-alt nav__icon"></i> Skills
-                        </a>
+                        <a href="#skills" class="nav__link lang lang-en"><i class="uil uil-file-alt nav__icon"></i> Skills</a>
+                        <a href="#skills" class="nav__link lang lang-fr" style="display:none;"><i class="uil uil-file-alt nav__icon"></i> Compétences</a>
                     </li>
                     <li class="nav__item">
-                        <a href="#portfolio" class="nav__link">
-                            <i class="uil uil-scenery nav__icon"></i> Projects
-                        </a>
+                        <a href="#portfolio" class="nav__link lang lang-en"><i class="uil uil-scenery nav__icon"></i> Projects</a>
+                        <a href="#portfolio" class="nav__link lang lang-fr" style="display:none;"><i class="uil uil-scenery nav__icon"></i> Projets</a>
                     </li>
                     <li class="nav__item">
-                        <a href="#contact" class="nav__link">
-                            <i class="uil uil-estate nav__icon"></i> Contact Me
-                        </a>
+                        <a href="#contact" class="nav__link lang lang-en"><i class="uil uil-estate nav__icon"></i> Contact Me</a>
+                        <a href="#contact" class="nav__link lang lang-fr" style="display:none;"><i class="uil uil-estate nav__icon"></i> Contact</a>
                     </li>
                 </ul>
                 <i class="uil uil-times nav__close" id="nav-close"></i>
             </div>
-
             <div class="nav__btns">
-                <!--Theme change button-->
                 <i class="uil uil-moon change-theme" id="theme-button"></i>
-
                 <div class="nav__toggle" id="nav-toggle">
                     <i class="uil uil-apps"></i>
                 </div>
@@ -82,8 +79,8 @@
                             <i class="uil uil-medium-m"></i>
                         </a>
                     </div>
-
                     <div class="home__img">
+                        <!-- ...SVG code unchanged... -->
                         <svg class="home__blob" viewBox="0 0 200 187" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
                             <mask id="mask0" mask-type="alpha">
                                 <path d="M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 165.547
@@ -101,21 +98,35 @@
                         </svg>
                     </div>
                     <div class="home__data">
-                        <h1 class="home__title"> 
-                            <span style="color:#2dc512; font-family:monospace;">issam@portfolio:~$</span> echo "<span style='color:#2dc512;'>Hello 👋</span>" 
-                        </h1><br>
-                        <h3 class="home__subtitle">Data Engineer 📊 & Cloud/DevOps Learner ☁️
-                        </h3><br>
-                        <a href="#contact" class="button button--flex">
-                            Contact Me <i class="uil uil-message button__icon"></i>
-                        </a>
+                        <!-- EN -->
+                        <div class="lang lang-en">
+                            <h1 class="home__title">
+                                <span style="color:#2dc512; font-family:monospace;">issam@portfolio:~$</span> echo "<span style='color:#2dc512;'>Hello 👋</span>"
+                            </h1>
+                            <h3 class="home__subtitle">Data Engineer 📊 & Cloud/DevOps Learner ☁️</h3>
+                           <br>
+                            <a href="#contact" class="button button--flex">
+                                Contact Me <i class="uil uil-message button__icon"></i>
+                            </a>
+                        </div>
+                        <!-- FR -->
+                        <div class="lang lang-fr" style="display:none;">
+                            <h1 class="home__title">
+                                <span style="color:#2dc512; font-family:monospace;">issam@portfolio:~$</span> echo "<span style='color:#2dc512;'>Bonjour👋</span>"
+                            </h1>
+                            <h3 class="home__subtitle">Ingénieur Data 📊 & Passioné Cloud/DevOps ☁️</h3>
+                            <br>
+                            <a href="#contact" class="button button--flex">
+                                Me contacter <i class="uil uil-message button__icon"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
-
                 <div class="home_scroll">
                     <a href="#about" class="home__scroll-button button--flex">
                         <i class="uil uil-mouse-alt home__scroll-mouse"></i>
-                        <span class="home__scroll-name">Scroll down</span>
+                        <span class="home__scroll-name lang lang-en">Scroll down</span>
+                        <span class="home__scroll-name lang lang-fr" style="display:none;">Faire défiler</span>
                         <i class="uil uil-arrow-down homw__scroll-arrow"></i>
                     </a>
                 </div>
@@ -124,42 +135,64 @@
 
         <!--==================== ABOUT ====================-->
         <section class="about section" id="about">
-            <h2 class="section__title"> About Me</h2>
-            <span class="section__subtitle">My introduction</span>
-
+            <h2 class="section__title lang lang-en">About Me</h2>
+            <h2 class="section__title lang lang-fr" style="display:none;">À propos de moi</h2>
+            <span class="section__subtitle lang lang-en">My introduction</span>
+            <span class="section__subtitle lang lang-fr" style="display:none;">Mon introduction</span>
             <div class="about__container container grid">
-                <img src="assets/img/about.png" alt="" class="about__img">
+                <img src="assets/img/about.png" alt="About" class="about__img">
                 <div class="about__data">
-                    <p class="about__description"><br><br>
-                        <b>Data Engineer, meaning :</b> <br><br>
-                        - I build Data (ETL/ELT) pipelines <br><br>
-                        - I can contribute to Data Modeling<br><br>
-                        - I promote CI/CD practices for Data pipelines <br><br>
-                        - I mainly develop SQL, python, Shell scripts <br><br>
-                        - I am intersted in Modern Data Stack and Cloud Platforms solutions <br>
-                    <div class="about__buttons">
-                    <a href="mailto:eddaouissam@gmail.com" class="button button--flex">
-                        Request CV <i class="uil uil-envelope button__icon"></i>
-                    </a>
-                </div>
+                    <div class="lang lang-en">
+                        <p class="about__description"><br><br>
+                            <b>Data Engineer, meaning :</b> <br><br>
+                            - I build Data (ETL/ELT) pipelines <br><br>
+                            - I can contribute to Data Modeling<br><br>
+                            - I promote CI/CD practices for Data pipelines <br><br>
+                            - I mainly develop SQL, python, Shell scripts <br><br>
+                            - I am interested in Modern Data Stack and Cloud Platforms solutions <br>
+                        </p>
+                        <div class="about__buttons">
+                            <a href="mailto:eddaouissam@gmail.com" class="button button--flex">
+                                Request CV <i class="uil uil-envelope button__icon"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lang lang-fr" style="display:none;">
+                        <p class="about__description"><br><br>
+                            <b>Ingénieur Data, càd :</b> <br><br>
+                            - Je construis des Data pipelines (ETL/ELT) <br><br>
+                            - Je peux contribuer à la Data modélisation<br><br>
+                            - Je promeus les pratiques CI/CD pour les Data pipelines <br><br>
+                            - Je développe principalement en SQL, Python, Shell <br><br>
+                            - Je m'intéresse à la Modern Data Stack et aux Solutions/Platforms Cloud <br>
+                        </p>
+                        <div class="about__buttons">
+                            <a href="mailto:eddaouissam@gmail.com" class="button button--flex">
+                                Demander le CV <i class="uil uil-envelope button__icon"></i>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!--==================== SKILLS ====================-->
         <section class="skills section" id="skills">
-            <h2 class="section__title">Skills</h2>
-            <span class="section__subtitle">My technical level</span>
-
+            <h2 class="section__title lang lang-en">Skills</h2>
+            <h2 class="section__title lang lang-fr" style="display:none;">Compétences</h2>
+            <span class="section__subtitle lang lang-en">My technical level</span>
+            <span class="section__subtitle lang lang-fr" style="display:none;">Mon niveau technique</span>
             <div class="skills__container container grid">
                 <div>
-                    <!--====================== SKILLS 1 =============================-->
+                    <!-- Programming -->
                     <div class="skills__content skills__open">
                         <div class="skills__header">
                             <i class="uil uil-brackets-curly skills__icon"></i>
                             <div>
-                                <h1 class="skills__title">Programming</h1>
-                                <span class="skills__subtitle">Turning ideas into code</span>
+                                <h1 class="skills__title lang lang-en">Programming</h1>
+                                <h1 class="skills__title lang lang-fr" style="display:none;">Programmation</h1>
+                                <span class="skills__subtitle lang lang-en">Turning ideas into code</span>
+                                <span class="skills__subtitle lang lang-fr" style="display:none;">Transformer les idées en code</span>
                             </div>
                             <i class="uil uil-angle-down skills__arrow"></i>
                         </div>
@@ -167,7 +200,6 @@
                             <div class="skills__data">
                                 <div class="skills__titles">
                                     <h3 class="skills__name">Python</h3>
-                                    <div class="skills__number"></div>
                                 </div>
                                 <div class="skills__bar">
                                     <div class="skills__percentage skills__laravel"></div>
@@ -176,7 +208,6 @@
                             <div class="skills__data">
                                 <div class="skills__titles">
                                     <h3 class="skills__name">SQL</h3>
-                                    <div class="skills__number"></div>
                                 </div>
                                 <div class="skills__bar">
                                     <div class="skills__percentage skills__laravel"></div>
@@ -184,8 +215,8 @@
                             </div>
                             <div class="skills__data">
                                 <div class="skills__titles">
-                                    <h3 class="skills__name">Scripting for Automation</h3>
-                                    <div class="skills__number"></div>
+                                    <h3 class="skills__name lang lang-en">Scripting for Automation</h3>
+                                    <h3 class="skills__name lang lang-fr" style="display:none;">Scripting for Automation</h3>
                                 </div>
                                 <div class="skills__bar">
                                     <div class="skills__percentage skills__laravel"></div>
@@ -193,22 +224,23 @@
                             </div>
                         </div>
                     </div>
-
-                    <!--====================== SKILLS 2 =============================-->
+                    <!-- Data Engineering -->
                     <div class="skills__content skills__close">
                         <div class="skills__header">
                             <i class="uil uil-brackets-curly skills__icon"></i>
                             <div>
-                                <h1 class="skills__title">Data Engineering</h1>
-                                <span class="skills__subtitle">Building reliable Data Systems</span>
+                                <h1 class="skills__title lang lang-en">Data Engineering</h1>
+                                <h1 class="skills__title lang lang-fr" style="display:none;">Ingénierie des données</h1>
+                                <span class="skills__subtitle lang lang-en">Building reliable Data Systems</span>
+                                <span class="skills__subtitle lang lang-fr" style="display:none;">Construire des systèmes Data fiables</span>
                             </div>
                             <i class="uil uil-angle-down skills__arrow"></i>
                         </div>
                         <div class="skills__list grid">
                             <div class="skills__data">
                                 <div class="skills__titles">
-                                    <h3 class="skills__name">Data Warehousing - Modern Data Platforms</h3>
-                                    <div class="skills__number"></div>
+                                    <h3 class="skills__name lang lang-en">Data Warehousing - Modern Data Platforms</h3>
+                                    <h3 class="skills__name lang lang-fr" style="display:none;">Data Warehousing - Modern Data Platforms</h3>
                                 </div>
                                 <div class="skills__bar">
                                     <div class="skills__percentage skills__laravel"></div>
@@ -216,8 +248,8 @@
                             </div>
                             <div class="skills__data">
                                 <div class="skills__titles">
-                                    <h3 class="skills__name">Data Modeling - Kimball, Inmon, DataVault</h3>
-                                    <div class="skills__number"></div>
+                                    <h3 class="skills__name lang lang-en">Data Modeling - Kimball, Inmon, DataVault</h3>
+                                    <h3 class="skills__name lang lang-fr" style="display:none;">Modélisation des données - Kimball, Inmon, DataVault</h3>
                                 </div>
                                 <div class="skills__bar">
                                     <div class="skills__percentage skills__laravel"></div>
@@ -225,8 +257,8 @@
                             </div>
                             <div class="skills__data">
                                 <div class="skills__titles">
-                                    <h3 class="skills__name">ETL/ELT Processes</h3>
-                                    <div class="skills__number"></div>
+                                    <h3 class="skills__name lang lang-en">ETL/ELT Processes</h3>
+                                    <h3 class="skills__name lang lang-fr" style="display:none;">Processus ETL/ELT</h3>
                                 </div>
                                 <div class="skills__bar">
                                     <div class="skills__percentage skills__laravel"></div>
@@ -234,14 +266,15 @@
                             </div>
                         </div>
                     </div>
-
-                    <!--====================== SKILLS 3 =============================-->
+                    <!-- Main Tools & Techs -->
                     <div class="skills__content skills__close">
                         <div class="skills__header">
                             <i class="uil uil-brackets-curly skills__icon"></i>
                             <div>
-                                <h1 class="skills__title">Main Tools & Techs</h1>
-                                <span class="skills__subtitle">Tools I use to deliver results</span>
+                                <h1 class="skills__title lang lang-en">Main Tools & Techs</h1>
+                                <h1 class="skills__title lang lang-fr" style="display:none;">Outils & Technologies</h1>
+                                <span class="skills__subtitle lang lang-en">Tools I use to deliver results</span>
+                                <span class="skills__subtitle lang lang-fr" style="display:none;">Outils pour livrer des résultats</span>
                             </div>
                             <i class="uil uil-angle-down skills__arrow"></i>
                         </div>
@@ -249,7 +282,6 @@
                             <div class="skills__data">
                                 <div class="skills__titles">
                                     <h3 class="skills__name">Snowflake - Core & Architect Certified</h3>
-                                    <div class="skills__number"></div>
                                 </div>
                                 <div class="skills__bar">
                                     <div class="skills__percentage skills__laravel"></div>
@@ -258,7 +290,6 @@
                             <div class="skills__data">
                                 <div class="skills__titles">
                                     <h3 class="skills__name">dbt (Data Build Tool) - Developer Certified</h3>
-                                    <div class="skills__number"></div>
                                 </div>
                                 <div class="skills__bar">
                                     <div class="skills__percentage skills__laravel"></div>
@@ -267,7 +298,6 @@
                             <div class="skills__data">
                                 <div class="skills__titles">
                                     <h3 class="skills__name">Microsoft Fabric - DP-700 Certified</h3>
-                                    <div class="skills__number"></div>
                                 </div>
                                 <div class="skills__bar">
                                     <div class="skills__percentage skills__laravel"></div>
@@ -276,7 +306,6 @@
                             <div class="skills__data">
                                 <div class="skills__titles">
                                     <h3 class="skills__name">Git - CI/CD</h3>
-                                    <div class="skills__number"></div>
                                 </div>
                                 <div class="skills__bar">
                                     <div class="skills__percentage skills__laravel"></div>
@@ -290,30 +319,38 @@
 
         <!--==================== QUALIFICATION ====================-->
         <section class="qualification section">
-            <h2 class="section__title">Qualifications</h2>
-            <div class="section__subtitle">My personal journey</div>
-
+            <h2 class="section__title lang lang-en">Qualifications</h2>
+            <h2 class="section__title lang lang-fr" style="display:none;">Qualifications</h2>
+            <div class="section__subtitle lang lang-en">My personal journey</div>
+            <div class="section__subtitle lang lang-fr" style="display:none;">Mon parcours</div>
             <div class="qualification__container container">
                 <div class="qualification__tabs">
-                    <!-- Work Experience tab is active by default -->
-                    <div class="qualification__button button--flex" data-target="#education">
+                    <div class="qualification__button button--flex lang lang-en" data-target="#education">
                         <i class="uil uil-graduation-cap qualification__icon"></i>
                         Education
                     </div>
-                    <div class="qualification__button button--flex qualification__active" data-target="#work">
+                    <div class="qualification__button button--flex lang lang-fr" data-target="#education" style="display:none;">
+                        <i class="uil uil-graduation-cap qualification__icon"></i>
+                        Éducation
+                    </div>
+                    <div class="qualification__button button--flex qualification__active lang lang-en" data-target="#work">
                         <i class="uil uil-briefcase qualification__icon"></i>
                         Work Experience
                     </div>
+                    <div class="qualification__button button--flex qualification__active lang lang-fr" data-target="#work" style="display:none;">
+                        <i class="uil uil-briefcase qualification__icon"></i>
+                        Expérience
+                    </div>
                 </div>
-
                 <div class="qualification__sections">
-                    <!-- Education tab: not active by default -->
+                    <!-- Education -->
                     <div class="qualification__content" data-content id="education">
-                        <!--===============================QUALIFICATION 1 ===========================-->
                         <div class="qualification__data">
                             <div>
-                                <h3 class="qualification__title">Master's degree PSM : Big Data</h3>
-                                <span class="qualification__subtitle">Université de Franche-Comté Montbéliard</span>
+                                <h3 class="qualification__title lang lang-en">Master's degree PSM : Big Data</h3>
+                                <h3 class="qualification__title lang lang-fr" style="display:none;">Master PSM : Big Data</h3>
+                                <span class="qualification__subtitle lang lang-en">Université de Franche-Comté Montbéliard</span>
+                                <span class="qualification__subtitle lang lang-fr" style="display:none;">Université de Franche-Comté Montbéliard</span>
                                 <div class="qualification__calendar">
                                     <i class="uil uil-calendar-alt"></i>
                                     2023-2024
@@ -324,7 +361,6 @@
                                 <span class="qualification__line"></span>
                             </div>
                         </div>
-                        <!--===============================QUALIFICATION 2 ===========================-->
                         <div class="qualification__data">
                             <div></div>
                             <div>
@@ -332,7 +368,8 @@
                                 <span class="qualification__line"></span>
                             </div>
                             <div>
-                                <h3 class="qualification__title">Engineer's Degree : Data Science Cloud Computing</h3>
+                                <h3 class="qualification__title lang lang-en">Engineer's Degree : Data Science Cloud Computing</h3>
+                                <h3 class="qualification__title lang lang-fr" style="display:none;">Diplôme d'ingénieur : Data Science Cloud Computing</h3>
                                 <span class="qualification__subtitle">National School of Applied Sciences</span>
                                 <div class="qualification__calendar">
                                     <i class="uil uil-calendar-alt"></i>
@@ -340,10 +377,10 @@
                                 </div>
                             </div>
                         </div>
-                        <!--===============================QUALIFICATION 3 ===========================-->
                         <div class="qualification__data">
                             <div>
-                                <h3 class="qualification__title">Baccalaureate in Physical Sciences - with highest honors</h3>
+                                <h3 class="qualification__title lang lang-en">Baccalaureate in Physical Sciences - with highest honors</h3>
+                                <h3 class="qualification__title lang lang-fr" style="display:none;">Baccalauréat Sciences Physiques - mention très bien</h3>
                                 <span class="qualification__subtitle">Lycée Le Grand Jasmin</span>
                                 <div class="qualification__calendar">
                                     <i class="uil uil-calendar-alt"></i>
@@ -355,13 +392,12 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- Work Experience tab: active by default -->
+                    <!-- Work Experience -->
                     <div class="qualification__content qualification__active" data-content id="work">
-                        <!--===============================WORK EXPERIENCE 1 ===========================-->
                         <div class="qualification__data">
                             <div>
-                                <h3 class="qualification__title">Cloud Data Engineer and Consultant</h3>
+                                <h3 class="qualification__title lang lang-en">Cloud Data Engineer and Consultant</h3>
+                                <h3 class="qualification__title lang lang-fr" style="display:none;">Ingénieur Data Cloud et Consultant</h3>
                                 <span class="qualification__subtitle">VISEO - France</span>
                                 <div class="qualification__calendar">
                                     <i class="uil uil-calendar-alt"></i>
@@ -373,7 +409,6 @@
                                 <span class="qualification__line"></span>
                             </div>
                         </div>
-                        <!--===============================WORK EXPERIENCE 2 ===========================-->
                         <div class="qualification__data">
                             <div></div>
                             <div>
@@ -381,7 +416,8 @@
                                 <span class="qualification__line"></span>
                             </div>
                             <div>
-                                <h3 class="qualification__title">Cloud Data Engineer</h3>
+                                <h3 class="qualification__title lang lang-en">Cloud Data Engineer</h3>
+                                <h3 class="qualification__title lang lang-fr" style="display:none;">Ingénieur Data Cloud</h3>
                                 <span class="qualification__subtitle">VISEO - France</span>
                                 <div class="qualification__calendar">
                                     <i class="uil uil-calendar-alt"></i>
@@ -389,10 +425,10 @@
                                 </div>
                             </div>
                         </div>
-                        <!--===============================WORK EXPERIENCE 3 ===========================-->
                         <div class="qualification__data">
                             <div>
-                                <h3 class="qualification__title">BI Developer - Internship</h3>
+                                <h3 class="qualification__title lang lang-en">BI Developer - Internship</h3>
+                                <h3 class="qualification__title lang lang-fr" style="display:none;">Développeur BI - Stage</h3>
                                 <span class="qualification__subtitle">R.A.D.E.E.O - Morocco</span>
                                 <div class="qualification__calendar">
                                     <i class="uil uil-calendar-alt"></i>
@@ -411,122 +447,145 @@
 
         <!--==================== PORTFOLIO ====================-->
         <section class="portfolio section" id="portfolio">
-            <h2 class="section__title">Projects</h2>
-            <span class="section__subtitle">Most Recent Work</span>
-
+            <h2 class="section__title lang lang-en">Projects</h2>
+            <h2 class="section__title lang lang-fr" style="display:none;">Projets</h2>
+            <span class="section__subtitle lang lang-en">Most Recent Work</span>
+            <span class="section__subtitle lang lang-fr" style="display:none;">Travaux récents</span>
             <div class="portfolio__container container swiper-container">
                 <div class="swiper-wrapper">
-                    <!--======================== PORTFOLIO 4 (NEW FIRST) =============-->
+                    <!-- Portfolio 4 -->
                     <div class="portfolio__content grid swiper-slide">
-                        <img src="assets/img/portfolio4.png" alt="" class="portfolio__img">
+                        <img src="assets/img/portfolio4.png" alt="Snowflake Demo Project" class="portfolio__img">
                         <div class="portfolio__data">
-                            <h3 class="portfolio__title">Snowflake Demo Project</h3>
-                            <p class="portfolio__description">
+                            <h3 class="portfolio__title lang lang-en">Snowflake Demo Project</h3>
+                            <h3 class="portfolio__title lang lang-fr" style="display:none;">Projet Démo Snowflake</h3>
+                            <p class="portfolio__description lang lang-en">
                                 Hands-on demo with Snowflake Data Cloud: Infra as Code, CI/CD, data loading, modeling (DataVault), and analytics.
                             </p>
+                            <p class="portfolio__description lang lang-fr" style="display:none;">
+                                Démo pratique avec Snowflake Data Cloud : Infra as Code, CI/CD, chargement de données, modélisation (DataVault) et analytique.
+                            </p>
                             <a href="https://github.com/eddaouissam/snowflake-demo" class="button button--flex button--small portfolio__button">
-                                Demo
-                                <i class="uil uil-arrow-right button__icon"></i>
+                                Demo <i class="uil uil-arrow-right button__icon"></i>
                             </a>
                         </div>
                     </div>
-                    <!--======================== PORTFOLIO 1 =============-->
+                    <!-- Portfolio 1 -->
                     <div class="portfolio__content grid swiper-slide">
-                        <img src="assets/img/portfolio3.jpg" alt="" class="portfolio__img">
+                        <img src="assets/img/portfolio3.jpg" alt="Data Engineering E2E Project" class="portfolio__img">
                         <div class="portfolio__data">
-                            <h3 class="portfolio__title">Data Engineering E2E Project</h3>
-                            <p class="portfolio__description">
+                            <h3 class="portfolio__title lang lang-en">Data Engineering E2E Project</h3>
+                            <h3 class="portfolio__title lang lang-fr" style="display:none;">Projet Data Engineering E2E</h3>
+                            <p class="portfolio__description lang lang-en">
                                 Data Engineering project | PostgreSQL, Python Pandas, Airflow
                             </p>
+                            <p class="portfolio__description lang lang-fr" style="display:none;">
+                                Projet Data Engineering | PostgreSQL, Python Pandas, Airflow
+                            </p>
                             <a href="https://github.com/eddaouissam/End-to-End-Data-Engineering" class="button button--flex button--small portfolio__button">
-                                Demo
-                                <i class="uil uil-arrow-right button__icon"></i>
+                                Demo <i class="uil uil-arrow-right button__icon"></i>
                             </a>
                         </div>
                     </div>
-                    <!--======================== PORTFOLIO 2 =============-->
+                    <!-- Portfolio 2 -->
                     <div class="portfolio__content grid swiper-slide">
-                        <img src="assets/img/portfolio2.png" alt="" class="portfolio__img">
+                        <img src="assets/img/portfolio2.png" alt="CI/CD with Snowflake & DBT" class="portfolio__img">
                         <div class="portfolio__data">
-                            <h3 class="portfolio__title">CI/CD with Snowflake & DBT</h3>
-                            <p class="portfolio__description">
+                            <h3 class="portfolio__title lang lang-en">CI/CD with Snowflake & DBT</h3>
+                            <h3 class="portfolio__title lang lang-fr" style="display:none;">CI/CD avec Snowflake & DBT</h3>
+                            <p class="portfolio__description lang lang-en">
                                 Medium Article + Github Demo Repo
                             </p>
+                            <p class="portfolio__description lang lang-fr" style="display:none;">
+                                Article Medium + Dépôt Github Démo
+                            </p>
                             <a href="https://medium.com/@eddaouissam/ci-cd-with-snowflake-dbt-data-on-steroids-df6aef5b07d6" class="button button--flex button--small portfolio__button">
-                                Demo
-                                <i class="uil uil-arrow-right button__icon"></i>
+                                Demo <i class="uil uil-arrow-right button__icon"></i>
                             </a>
                         </div>
                     </div>
-                    <!--======================== PORTFOLIO 3 =============-->
+                    <!-- Portfolio 3 -->
                     <div class="portfolio__content grid swiper-slide">
-                        <img src="assets/img/portfolio1.png" alt="" class="portfolio__img" style="filter: blur(4px);">
+                        <img src="assets/img/portfolio1.png" alt="SAP Data Accelerator Framework" class="portfolio__img" style="filter: blur(4px);">
                         <div class="portfolio__data">
-                            <h3 class="portfolio__title">SAP Data Accelerator Framework</h3>
-                            <p class="portfolio__description">
+                            <h3 class="portfolio__title lang lang-en">SAP Data Accelerator Framework</h3>
+                            <h3 class="portfolio__title lang lang-fr" style="display:none;">Framework SAP Data Accelerator</h3>
+                            <p class="portfolio__description lang lang-en">
                                 ❄️ A Framework to Accelerate Time-To-Value of SAP Data using Snowflake and related Technologies.
                             </p>
-                            <!-- Button removed as requested -->
+                            <p class="portfolio__description lang lang-fr" style="display:none;">
+                                ❄️ Un framework pour accélérer la valorisation des données SAP avec Snowflake et technologies associées.
+                            </p>
                         </div>
                     </div>
                 </div>
-                <!--============ Add Arrows =============-->
+                <!-- Arrows & Pagination unchanged -->
                 <div class="swiper-button-next">
                     <i class="uil uil-angle-right-b swiper-portfolio-icon"></i>
                 </div>
                 <div class="swiper-button-prev">
                     <i class="uil uil-angle-left-b swiper-portfolio-icon"></i>
                 </div>
-                <!--============ Add Pagination =============-->
                 <div class="swiper-pagination"></div>
             </div>
         </section>
 
         <!--==================== CONTACT ME ====================-->
         <section class="contact section" id="contact">
-            <h2 class="section__title">Contact Me</h2>
-            <span class="section__subtitle">Get in touch</span>
+            <h2 class="section__title lang lang-en">Contact Me</h2>
+            <h2 class="section__title lang lang-fr" style="display:none;">Contact</h2>
+            <span class="section__subtitle lang lang-en">Get in touch</span>
+            <span class="section__subtitle lang lang-fr" style="display:none;">Entrer en contact</span>
             <div class="contact__container container grid">
                 <div>
                     <div class="contact__information">
                         <i class="uil uil-phone contact__icon"></i>
                         <div>
-                            <h3 class="contact__title">Call Me</h3>
+                            <h3 class="contact__title lang lang-en">Call Me</h3>
+                            <h3 class="contact__title lang lang-fr" style="display:none;">Téléphone</h3>
                             <span class="contact__subtitle">+33 7 58 82 63 84</span>
                         </div>
                     </div>
                     <div class="contact__information">
                         <i class="uil uil-envelope contact__icon"></i>
                         <div>
-                            <h3 class="contact__title">Email</h3>
+                            <h3 class="contact__title lang lang-en">Email</h3>
+                            <h3 class="contact__title lang lang-fr" style="display:none;">Email</h3>
                             <span class="contact__subtitle">eddaouissam@gmail.com</span>
                         </div>
                     </div>
                     <div class="contact__information">
                         <i class="uil uil-map-marker contact__icon"></i>
                         <div>
-                            <h3 class="contact__title">Location</h3>
+                            <h3 class="contact__title lang lang-en">Location</h3>
+                            <h3 class="contact__title lang lang-fr" style="display:none;">Localisation</h3>
                             <span class="contact__subtitle">France</span>
                         </div>
                     </div>
                     <form action="https://formsubmit.co/eddaouissam@gmail.com" method="POST" class="contact__form grid">
                         <div class="contact__inputs grid">
                             <div class="contact__content">
-                                <label for="name" class="contact__label">Name</label>
+                                <label for="name" class="contact__label lang lang-en">Name</label>
+                                <label for="name" class="contact__label lang lang-fr" style="display:none;">Nom</label>
                                 <input type="text" id="name" name="name" class="contact__input" required>
                             </div>
                             <div class="contact__content">
-                                <label for="email" class="contact__label">Email</label>
+                                <label for="email" class="contact__label lang lang-en">Email</label>
+                                <label for="email" class="contact__label lang lang-fr" style="display:none;">Email</label>
                                 <input type="email" id="email" name="email" class="contact__input" required>
                             </div>
                         </div>
                         <div class="contact__content">
-                            <label for="message-contact" class="contact__label">Message</label>
+                            <label for="message-contact" class="contact__label lang lang-en">Message</label>
+                            <label for="message-contact" class="contact__label lang lang-fr" style="display:none;">Message</label>
                             <textarea name="message" cols="0" rows="7" id="message-contact" class="contact__input" required></textarea>
                         </div>
                         <div>
-                            <button type="submit" class="button button--flex">
+                            <button type="submit" class="button button--flex lang lang-en">
                                 Send Message <i class="uil uil-message button__icon"></i>
+                            </button>
+                            <button type="submit" class="button button--flex lang lang-fr" style="display:none;">
+                                Envoyer <i class="uil uil-message button__icon"></i>
                             </button>
                         </div>
                     </form>
@@ -540,13 +599,14 @@
         <div class="footer__bg">
             <div class="footer__container container grid">
                 <div>
-                    <h1 class="footer__title">EDDAOU Issam</h1>
+                    <h1 class="footer__title">ED-DAOU Issam</h1>
                     <span class="footer__subtitle"></span>
                 </div>
                 <ul class="footer__links">
                     <li></li>
                     <li>
-                        <a href="#contact" class="footer__link">Contact Me</a>
+                        <a href="#contact" class="footer__link lang lang-en">Contact Me</a>
+                        <a href="#contact" class="footer__link lang lang-fr" style="display:none;">Contact</a>
                     </li>
                 </ul>
                 <div class="footer__socials">
@@ -561,7 +621,7 @@
                     </a>
                 </div>
             </div>
-            <p class="footer__copy">&#169; Eddaou M'hamed Issam. All rights reserved.</p>
+            <p class="footer__copy">&#169; M'hamed Issam Ed-Daou. All rights reserved.</p>
         </div>
     </footer>
 
@@ -575,6 +635,18 @@
 
     <!--==================== MAIN JS ====================-->
     <script src="assets/js/main.js"></script>
+    <!-- Language Switcher Script -->
+    <script>
+    const enBtn = document.getElementById('lang-en');
+    const frBtn = document.getElementById('lang-fr');
+    function setLang(lang) {
+        document.querySelectorAll('.lang').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.lang-' + lang).forEach(el => el.style.display = '');
+        localStorage.setItem('portfolio-lang', lang);
+    }
+    enBtn.onclick = () => setLang('en');
+    frBtn.onclick = () => setLang('fr');
+    setLang(localStorage.getItem('portfolio-lang') || 'en');
+    </script>
 </body>
-
 </html>
