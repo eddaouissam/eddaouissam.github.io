@@ -8,8 +8,6 @@
     <!--==================== UNICONS ====================-->
     <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <!--==================== SWIPER CSS ====================-->
-    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
 
     <!--==================== CSS ====================-->
     <link rel="stylesheet" href="assets/css/styles.css">
@@ -41,10 +39,6 @@
                     <li class="nav__item">
                         <a href="#skills" class="nav__link lang lang-en"><i class="uil uil-file-alt nav__icon"></i> Skills</a>
                         <a href="#skills" class="nav__link lang lang-fr" style="display:none;"><i class="uil uil-file-alt nav__icon"></i> Compétences</a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="#portfolio" class="nav__link lang lang-en"><i class="uil uil-scenery nav__icon"></i> Projects</a>
-                        <a href="#portfolio" class="nav__link lang lang-fr" style="display:none;"><i class="uil uil-scenery nav__icon"></i> Projets</a>
                     </li>
                     <li class="nav__item">
                         <a href="#articles" class="nav__link lang lang-en"><i class="uil uil-medium-m nav__icon"></i> Articles</a>
@@ -449,91 +443,6 @@
             </div>
         </section>
 
-        <!--==================== PORTFOLIO ====================-->
-        <section class="portfolio section" id="portfolio">
-            <h2 class="section__title lang lang-en">Projects</h2>
-            <h2 class="section__title lang lang-fr" style="display:none;">Projets</h2>
-            <span class="section__subtitle lang lang-en">Most Recent Work</span>
-            <span class="section__subtitle lang lang-fr" style="display:none;">Travaux récents</span>
-            <div class="portfolio__container container swiper-container">
-                <div class="swiper-wrapper">
-                    <!-- Portfolio 4 -->
-                    <div class="portfolio__content grid swiper-slide">
-                        <img src="assets/img/portfolio4.png" alt="Snowflake Demo Project" class="portfolio__img">
-                        <div class="portfolio__data">
-                            <h3 class="portfolio__title lang lang-en">Snowflake Demo Project</h3>
-                            <h3 class="portfolio__title lang lang-fr" style="display:none;">Projet Démo Snowflake</h3>
-                            <p class="portfolio__description lang lang-en">
-                                Hands-on demo with Snowflake Data Cloud: Infra as Code, CI/CD, data loading, modeling (DataVault), and analytics.
-                            </p>
-                            <p class="portfolio__description lang lang-fr" style="display:none;">
-                                Démo pratique avec Snowflake Data Cloud : Infra as Code, CI/CD, chargement de données, modélisation (DataVault) et analytique.
-                            </p>
-                            <a href="https://github.com/eddaouissam/snowflake-demo" class="button button--flex button--small portfolio__button">
-                                Demo <i class="uil uil-arrow-right button__icon"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <!-- Portfolio 1 -->
-                    <div class="portfolio__content grid swiper-slide">
-                        <img src="assets/img/portfolio3.jpg" alt="Data Engineering E2E Project" class="portfolio__img">
-                        <div class="portfolio__data">
-                            <h3 class="portfolio__title lang lang-en">Data Engineering E2E Project</h3>
-                            <h3 class="portfolio__title lang lang-fr" style="display:none;">Projet Data Engineering E2E</h3>
-                            <p class="portfolio__description lang lang-en">
-                                Data Engineering project | PostgreSQL, Python Pandas, Airflow
-                            </p>
-                            <p class="portfolio__description lang lang-fr" style="display:none;">
-                                Projet Data Engineering | PostgreSQL, Python Pandas, Airflow
-                            </p>
-                            <a href="https://github.com/eddaouissam/End-to-End-Data-Engineering" class="button button--flex button--small portfolio__button">
-                                Demo <i class="uil uil-arrow-right button__icon"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <!-- Portfolio 2 -->
-                    <div class="portfolio__content grid swiper-slide">
-                        <img src="assets/img/portfolio2.png" alt="CI/CD with Snowflake & DBT" class="portfolio__img">
-                        <div class="portfolio__data">
-                            <h3 class="portfolio__title lang lang-en">CI/CD with Snowflake & DBT</h3>
-                            <h3 class="portfolio__title lang lang-fr" style="display:none;">CI/CD avec Snowflake & DBT</h3>
-                            <p class="portfolio__description lang lang-en">
-                                Medium Article + Github Demo Repo
-                            </p>
-                            <p class="portfolio__description lang lang-fr" style="display:none;">
-                                Article Medium + Dépôt Github Démo
-                            </p>
-                            <a href="https://medium.com/@eddaouissam/ci-cd-with-snowflake-dbt-data-on-steroids-df6aef5b07d6" class="button button--flex button--small portfolio__button">
-                                Demo <i class="uil uil-arrow-right button__icon"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <!-- Portfolio 3 -->
-                    <div class="portfolio__content grid swiper-slide">
-                        <img src="assets/img/portfolio1.png" alt="SAP Data Accelerator Framework" class="portfolio__img" style="filter: blur(4px);">
-                        <div class="portfolio__data">
-                            <h3 class="portfolio__title lang lang-en">SAP Data Accelerator Framework</h3>
-                            <h3 class="portfolio__title lang lang-fr" style="display:none;">Framework SAP Data Accelerator</h3>
-                            <p class="portfolio__description lang lang-en">
-                                ❄️ A Framework to Accelerate Time-To-Value of SAP Data using Snowflake and related Technologies.
-                            </p>
-                            <p class="portfolio__description lang lang-fr" style="display:none;">
-                                ❄️ Un framework pour accélérer la valorisation des données SAP avec Snowflake et technologies associées.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Arrows & Pagination unchanged -->
-                <div class="swiper-button-next">
-                    <i class="uil uil-angle-right-b swiper-portfolio-icon"></i>
-                </div>
-                <div class="swiper-button-prev">
-                    <i class="uil uil-angle-left-b swiper-portfolio-icon"></i>
-                </div>
-                <div class="swiper-pagination"></div>
-            </div>
-        </section>
-
         <!--==================== ARTICLES ====================-->
         <section class="articles section" id="articles">
             <h2 class="section__title lang lang-en">Articles</h2>
@@ -601,14 +510,14 @@
                     </div>
                 </article>
 
-                <!-- Breaking the ice -->
+                <!-- Snowflake Demo Project -->
                 <article class="articles__card">
-                    <div class="articles__tags"><span>Snowflake</span><span>Opinion</span></div>
-                    <h3 class="articles__title">Breaking The Ice: A Consultant's Perspective on the Rise of Snowflake</h3>
-                    <p class="articles__description lang lang-en">A consultant's take on why Snowflake has become a go-to data platform.</p>
-                    <p class="articles__description lang lang-fr" style="display:none;">Le regard d'un consultant sur l'essor de Snowflake comme plateforme data de référence.</p>
+                    <div class="articles__tags"><span>Snowflake</span><span>IaC</span><span>CI/CD</span><span>DataVault</span></div>
+                    <h3 class="articles__title">Snowflake Demo Project</h3>
+                    <p class="articles__description lang lang-en">Hands-on demo with Snowflake Data Cloud: Infra as Code, CI/CD, data loading, modeling (DataVault), and analytics.</p>
+                    <p class="articles__description lang lang-fr" style="display:none;">Démo pratique avec Snowflake Data Cloud : Infra as Code, CI/CD, chargement de données, modélisation (DataVault) et analytique.</p>
                     <div class="articles__buttons">
-                        <a href="https://medium.com/@eddaouissam/breaking-the-ice-a-consultants-perspective-on-the-rise-of-snowflake-why-snowflake-might-be-94c4a747a211" target="_blank" rel="noopener" class="button button--flex button--small"><span class="lang lang-en">Read</span><span class="lang lang-fr" style="display:none;">Lire</span> <i class="uil uil-medium-m button__icon"></i></a>
+                        <a href="https://github.com/eddaouissam/snowflake-demo" target="_blank" rel="noopener" class="button button--flex button--small articles__code">Code <i class="uil uil-github-alt button__icon"></i></a>
                     </div>
                 </article>
 
@@ -714,9 +623,6 @@
     <a href="" class="scrollup" id="scroll-up">
         <i class="uil uil-arrow-up scroll__icon"></i>
     </a>
-
-    <!--==================== SWIPER JS ====================-->
-    <script src="assets/js/swiper-bundle.min.js"></script>
 
     <!--==================== MAIN JS ====================-->
     <script src="assets/js/main.js"></script>
