@@ -1,165 +1,91 @@
-/*==================== MENU SHOW Y HIDDEN ====================*/
-const  navMenu = document.getElementById('nav-menu'),
-    navToggle = document.getElementById('nav-toggle'),
-    navClose = document.getElementById('nav-close');
+const root = document.documentElement;
+const $ = id => document.getElementById(id);
+const save = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
+root.classList.add('js');
 
-/*===== MENU SHOW =====*/
-/* Validate if constant exists */
-if(navToggle){
-    navToggle.addEventListener('click', ()=>{
-        navMenu.classList.add('show-menu');
-    })
+/* Language */
+function setLang(lang) {
+  root.lang = lang;
+  $('lang-en').setAttribute('aria-pressed', lang === 'en');
+  $('lang-fr').setAttribute('aria-pressed', lang === 'fr');
+  $('theme').setAttribute('aria-label', lang === 'fr' ? 'Mode sombre' : 'Dark mode');
 }
-
-/*===== MENU HIDDEN =====*/
-/* Validate if constant exists */
-if(navClose){
-    navClose.addEventListener('click', ()=>{
-        navMenu.classList.remove('show-menu');
-    })
+for (const lang of ['en', 'fr']) {
+  $('lang-' + lang).addEventListener('click', () => { setLang(lang); save('portfolio-lang', lang); });
 }
+setLang(root.lang);
 
-/*==================== REMOVE MENU MOBILE ====================*/
-const navLink = document.querySelectorAll('.nav__link');
+/* Theme */
+const showTheme = () => $('theme').setAttribute('aria-pressed', root.dataset.theme === 'dark');
+$('theme').addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  save('selected-theme', root.dataset.theme);
+  showTheme();
+});
+showTheme();
 
-function linkAction(){
-    const navMenu = document.getElementById('nav-menu');
-    // When we click on each nav__link, we remove the show-menu class
-    navMenu.classList.remove('show-menu');
+/* Mobile menu */
+const nav = $('nav'), menu = $('menu');
+function toggleMenu(open) {
+  nav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', open);
 }
-navLink.forEach(n => n.addEventListener('click', linkAction));
+menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
+nav.addEventListener('click', () => toggleMenu(false));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && nav.classList.contains('open')) { toggleMenu(false); menu.focus(); }
+});
 
-/*==================== ACCORDION SKILLS ====================*/
-const skillsContent = document.getElementsByClassName('skills__content'),
-    skillsHeader = document.querySelectorAll('.skills__header');
+/* Highlight the section being read */
+const links = [...nav.querySelectorAll('a')];
+const targets = links.map(a => document.querySelector(a.hash));
+function markSection() {
+  let current = -1;
+  targets.forEach((el, i) => { if (el.getBoundingClientRect().top < innerHeight / 3) current = i; });
+  links.forEach((a, i) => i === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+}
+addEventListener('scroll', markSection, { passive: true });
+markSection();
 
-function toggleSkills() {
-    let itemClass = this.parentNode.className;
+/* Lineage graph: edges come from each node's data-deps */
+const graph = $('graph'), svg = graph.querySelector('svg');
+const nodes = [...graph.querySelectorAll('.node')];
+const edges = nodes.flatMap(to => to.dataset.deps.split(' ').filter(Boolean).map(dep => {
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  svg.append(path);
+  return { from: $('n-' + dep), to, path };
+}));
 
-    for(i = 0; i < skillsContent.length; i++){
-        skillsContent[i].className = 'skills__content skills__close';
+function drawEdges() {
+  const vertical = matchMedia('(max-width: 860px)').matches;
+  for (const { from, to, path } of edges) {
+    if (vertical) {
+      const x1 = from.offsetLeft + from.offsetWidth / 2, y1 = from.offsetTop + from.offsetHeight;
+      const x2 = to.offsetLeft + to.offsetWidth / 2, y2 = to.offsetTop, m = (y1 + y2) / 2;
+      path.setAttribute('d', `M${x1} ${y1}C${x1} ${m} ${x2} ${m} ${x2} ${y2}`);
+    } else {
+      const x1 = from.offsetLeft + from.offsetWidth, y1 = from.offsetTop + from.offsetHeight / 2;
+      const x2 = to.offsetLeft, y2 = to.offsetTop + to.offsetHeight / 2, m = (x1 + x2) / 2;
+      path.setAttribute('d', `M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`);
     }
-
-    if(itemClass === 'skills__content skills__close'){
-        this.parentNode.className = 'skills__content skills__open';
-    }
+  }
 }
+new ResizeObserver(drawEdges).observe(graph);
 
-skillsHeader.forEach((el) => {
-    el.addEventListener('click', toggleSkills);
-});
-
-/*==================== QUALIFICATION TABS ====================*/
-const tabs = document.querySelectorAll('[data-target]'),
-    tabContents = document.querySelectorAll('[data-content]')
-
-tabs.forEach(tab =>{
-    tab.addEventListener('click', ()=>{
-        const target = document.querySelector(tab.dataset.target);
-
-        tabContents.forEach(tabContent =>{
-            tabContent.classList.remove('qualification__active');
-        });
-
-        target.classList.add('qualification__active');
-
-        tabs.forEach(tab =>{
-            tab.classList.remove('qualification__active');
-        })
-        tab.classList.add('qualification__active');
-    })
-})
-
-/*==================== SERVICES MODAL ====================*/
-const modalViews = document.querySelectorAll('.services__modal'),
-    modalBtns = document.querySelectorAll('.services__button'),
-    modalCloses = document.querySelectorAll('.services__modal-close');
-
-let modal = function (modalClick){
-    modalViews[modalClick].classList.add('active-modal');
-};
-
-modalBtns.forEach((modalBtn, i)=>{
-    modalBtn.addEventListener('click', ()=>{
-        modal(i);
-    })
-});
-
-modalCloses.forEach(modalClose => {
-    modalClose.addEventListener('click', () =>{
-        modalViews.forEach((modalView) =>{
-            modalView.classList.remove('active-modal');
-        });
-    });
-});
-
-/*==================== TESTIMONIAL ====================*/
-
-
-/*==================== SCROLL SECTIONS ACTIVE LINK ====================*/
-const sections = document.querySelectorAll('section[id]')
-
-function scrollActive(){
-    const scrollY = window.pageYOffset;
-
-    sections.forEach(current =>{
-        const sectionHeight = current.offsetHeight;
-        const sectionTop = current.offsetTop - 50;
-        sectionId = current.getAttribute('id');
-
-        if(scrollY > sectionTop && scrollY <= sectionTop + sectionHeight){
-            document.querySelector('.nav__menu a[href*=' + sectionId + ']').classList.add('active-link');
-        }else{
-            document.querySelector('.nav__menu a[href*=' + sectionId + ']').classList.remove('active-link');
-        }
-    })
+function walk(node, near, far, found) {
+  for (const edge of edges) {
+    if (edge[near] === node) { found.add(edge); walk(edge[far], near, far, found); }
+  }
+  return found;
 }
-window.addEventListener('scroll', scrollActive);
-
-
-/*==================== CHANGE BACKGROUND HEADER ====================*/
-function scrollHeader(){
-    const nav = document.getElementById('header');
-    // When the scroll is greater than 200 viewport height, add the scroll-header class to the header tag
-    if(this.scrollY >= 80) nav.classList.add('scroll-header'); else nav.classList.remove('scroll-header');
+function select(node) {
+  const lit = new Set([...walk(node, 'to', 'from', new Set()), ...walk(node, 'from', 'to', new Set())]);
+  for (const edge of edges) edge.path.classList.toggle('on', lit.has(edge));
+  for (const n of nodes) {
+    n.setAttribute('aria-pressed', n === node);
+    n.classList.toggle('on', n === node || [...lit].some(e => e.from === n || e.to === n));
+  }
+  document.querySelectorAll('.detail p').forEach(p => { p.hidden = p.dataset.for !== node.id; });
 }
-window.addEventListener('scroll', scrollHeader);
-
-
-/*==================== SHOW SCROLL UP ====================*/
-function scrollUp(){
-    const scrollUp = document.getElementById('scroll-up');
-    // When the scroll is higher than 560 viewport height, add the show-scroll class to the a tag with the scroll-top class
-    if(this.scrollY >= 560) scrollUp.classList.add('show-scroll'); else scrollUp.classList.remove('show-scroll');
-}
-window.addEventListener('scroll', scrollUp);
-
-/*==================== DARK LIGHT THEME ====================*/
-const themeButton = document.getElementById('theme-button')
-const darkTheme = 'dark-theme'
-const iconTheme = 'uil-sun'
-
-// Previously selected topic (if user selected)
-const selectedTheme = localStorage.getItem('selected-theme')
-const selectedIcon = localStorage.getItem('selected-icon')
-
-// We obtain the current theme that the interface has by validating the dark-theme class
-const getCurrentTheme = () => document.body.classList.contains(darkTheme) ? 'dark' : 'light'
-const getCurrentIcon = () => themeButton.classList.contains(iconTheme) ? 'uil-moon' : 'uil-sun'
-
-// We validate if the user previously chose a topic
-if (selectedTheme) {
-    // If the validation is fulfilled, we ask what the issue was to know if we activated or deactivated the dark
-    document.body.classList[selectedTheme === 'dark' ? 'add' : 'remove'](darkTheme)
-    themeButton.classList[selectedIcon === 'uil-moon' ? 'add' : 'remove'](iconTheme)
-}
-
-// Activate / deactivate the theme manually with the button
-themeButton.addEventListener('click', () => {
-    // Add or remove the dark / icon theme
-    document.body.classList.toggle(darkTheme)
-    themeButton.classList.toggle(iconTheme)
-    // We save the theme and the current icon that the user chose
-    localStorage.setItem('selected-theme', getCurrentTheme())
-    localStorage.setItem('selected-icon', getCurrentIcon())
-})
+nodes.forEach(n => n.addEventListener('click', () => select(n)));
+select($('n-sem_orders'));
