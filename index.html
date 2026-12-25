@@ -1,644 +1,238 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!--==================== UNICONS ====================-->
-    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-
-    <!--==================== CSS ====================-->
-    <link rel="stylesheet" href="assets/css/styles.css">
-
-    <link rel="icon" type="image/x-icon" href="assets/img/yo.ico" />
-    <title>ED-DAOU ISSAM || PORTFOLIO</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Issam Ed-Daou | Cloud Data Engineer, Snowflake and dbt</title>
+  <meta name="description" content="Cloud data engineer and consultant at VISEO in France. Snowflake, dbt and Microsoft Fabric certified. Articles and open demo projects on data pipelines and CI/CD.">
+  <link rel="canonical" href="https://eddaouissam.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://eddaouissam.github.io/">
+  <meta property="og:title" content="Issam Ed-Daou, Cloud Data Engineer">
+  <meta property="og:description" content="Cloud data engineer and consultant at VISEO in France. Snowflake, dbt and Microsoft Fabric certified. Articles and open demo projects on data pipelines and CI/CD.">
+  <meta property="og:image" content="https://eddaouissam.github.io/assets/img/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/img/icon-48.png">
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png">
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    // Set language and theme before first paint. The storage keys match the previous version of the site.
+    (() => {
+      const root = document.documentElement;
+      let lang, theme;
+      try { lang = localStorage.getItem('portfolio-lang'); theme = localStorage.getItem('selected-theme'); } catch {}
+      root.lang = lang || ((navigator.language || '').startsWith('fr') ? 'fr' : 'en');
+      root.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "M'hamed Issam Ed-Daou",
+    "jobTitle": "Cloud Data Engineer and Consultant",
+    "worksFor": { "@type": "Organization", "name": "VISEO" },
+    "url": "https://eddaouissam.github.io/",
+    "sameAs": ["https://github.com/eddaouissam", "https://medium.com/@eddaouissam", "https://www.linkedin.com/in/m%E2%80%99hamed-issam-ed-daou-045674211/"]
+  }
+  </script>
 </head>
 <body>
-    <!-- Language Switcher -->
-    <div style="position:fixed;top:1rem;right:1rem;z-index:999;">
-        <button id="lang-en" class="button button--small" style="margin-right:0.5rem;">EN</button>
-        <button id="lang-fr" class="button button--small">FR</button>
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top" id="top">
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="assets/img/icon-180.png" alt="" width="36" height="36">Issam Ed-Daou</a>
+      <nav id="nav" aria-label="Main">
+        <a href="#about"><span lang="en">About</span><span lang="fr">À propos</span></a>
+        <a href="#articles"><span>Articles</span></a>
+        <a href="#experience"><span lang="en">Experience</span><span lang="fr">Parcours</span></a>
+        <a href="#contact"><span>Contact</span></a>
+      </nav>
+      <div class="tools">
+        <button type="button" id="lang-en" aria-label="English">EN</button>
+        <button type="button" id="lang-fr" aria-label="Français">FR</button>
+        <button type="button" id="theme" aria-label="Dark mode"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+        <button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+      </div>
     </div>
-    <!--==================== HEADER ====================-->
-    <header class="header" id="header">
-        <nav class="nav container">
-            <a href="#" class="nav__logo lang lang-en">ED-DAOU M'hamed Issam</a>
-            <a href="#" class="nav__logo lang lang-fr" style="display:none;">ED-DAOU M'hamed Issam</a>
-            <div class="nav__menu" id="nav-menu">
-                <ul class="nav__list grid">
-                    <li class="nav__item">
-                        <a href="#home" class="nav__link active-link lang lang-en"><i class="uil uil-estate nav__icon"></i> Home</a>
-                        <a href="#home" class="nav__link active-link lang lang-fr" style="display:none;"><i class="uil uil-estate nav__icon"></i> Accueil</a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="#about" class="nav__link lang lang-en"><i class="uil uil-user nav__icon"></i> About</a>
-                        <a href="#about" class="nav__link lang lang-fr" style="display:none;"><i class="uil uil-user nav__icon"></i> À propos</a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="#skills" class="nav__link lang lang-en"><i class="uil uil-file-alt nav__icon"></i> Skills</a>
-                        <a href="#skills" class="nav__link lang lang-fr" style="display:none;"><i class="uil uil-file-alt nav__icon"></i> Compétences</a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="#articles" class="nav__link lang lang-en"><i class="uil uil-medium-m nav__icon"></i> Articles</a>
-                        <a href="#articles" class="nav__link lang lang-fr" style="display:none;"><i class="uil uil-medium-m nav__icon"></i> Articles</a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="#contact" class="nav__link lang lang-en"><i class="uil uil-estate nav__icon"></i> Contact Me</a>
-                        <a href="#contact" class="nav__link lang lang-fr" style="display:none;"><i class="uil uil-estate nav__icon"></i> Contact</a>
-                    </li>
-                </ul>
-                <i class="uil uil-times nav__close" id="nav-close"></i>
-            </div>
-            <div class="nav__btns">
-                <i class="uil uil-moon change-theme" id="theme-button"></i>
-                <div class="nav__toggle" id="nav-toggle">
-                    <i class="uil uil-apps"></i>
-                </div>
-            </div>
-        </nav>
-    </header>
+  </header>
 
-    <!--==================== MAIN ====================-->
-    <main class="main">
-        <!--==================== HOME ====================-->
-        <section class="home section" id="home">
-            <div class="home__container container grid">
-                <div class="home__content grid">
-                    <div class="home__social">
-                        <a href="https://www.linkedin.com/in/m’hamed-issam-ed-daou-045674211/" target="_blank" class="home__social-icon">
-                            <i class="uil uil-linkedin-alt"></i>
-                        </a>
-                        <a href="https://github.com/eddaouissam" target="_blank" class="home__social-icon">
-                            <i class="uil uil-github-alt"></i>
-                        </a>
-                        <a href="https://medium.com/@eddaouissam" target="_blank" class="home__social-icon">
-                            <i class="uil uil-medium-m"></i>
-                        </a>
-                    </div>
-                    <div class="home__img">
-                        <!-- ...SVG code unchanged... -->
-                        <svg class="home__blob" viewBox="0 0 200 187" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                            <mask id="mask0" mask-type="alpha">
-                                <path d="M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 165.547
-            130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 129.362C2.45775
-            97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 -0.149132 97.9666
-            0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z" />
-                            </mask>
-                            <g mask="url(#mask0)">
-                                <path d="M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346
-            165.547 130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403
-            129.362C2.45775 97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028
-            -0.149132 97.9666 0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z" />
-                                <image class="home__blob-img" x="12" y="5" xlink:href="assets/img/perfil.png" />
-                            </g>
-                        </svg>
-                    </div>
-                    <div class="home__data">
-                        <!-- EN -->
-                        <div class="lang lang-en">
-                            <h1 class="home__title">
-                                <span style="color:#2dc512; font-family:monospace;">issam@portfolio:~$</span> echo "<span style='color:#2dc512;'>Hello 👋</span>"
-                            </h1>
-                            <h3 class="home__subtitle">Data Engineer 📊 & Cloud/DevOps/AI Explorer ☁️</h3>
-                           <br>
-                            <a href="#contact" class="button button--flex">
-                                Contact Me <i class="uil uil-message button__icon"></i>
-                            </a>
-                        </div>
-                        <!-- FR -->
-                        <div class="lang lang-fr" style="display:none;">
-                            <h1 class="home__title">
-                                <span style="color:#2dc512; font-family:monospace;">issam@portfolio:~$</span> echo "<span style='color:#2dc512;'>Bonjour👋</span>"
-                            </h1>
-                            <h3 class="home__subtitle">Ingénieur Data 📊 & Passioné Cloud/DevOps/IA ☁️</h3>
-                            <br>
-                            <a href="#contact" class="button button--flex">
-                                Me contacter <i class="uil uil-message button__icon"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="home_scroll">
-                    <a href="#about" class="home__scroll-button button--flex">
-                        <i class="uil uil-mouse-alt home__scroll-mouse"></i>
-                        <span class="home__scroll-name lang lang-en">Scroll down</span>
-                        <span class="home__scroll-name lang lang-fr" style="display:none;">Faire défiler</span>
-                        <i class="uil uil-arrow-down homw__scroll-arrow"></i>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!--==================== ABOUT ====================-->
-        <section class="about section" id="about">
-            <h2 class="section__title lang lang-en">About Me</h2>
-            <h2 class="section__title lang lang-fr" style="display:none;">À propos de moi</h2>
-            <span class="section__subtitle lang lang-en">My introduction</span>
-            <span class="section__subtitle lang lang-fr" style="display:none;">Mon introduction</span>
-            <div class="about__container container grid">
-                <img src="assets/img/about.png" alt="About" class="about__img">
-                <div class="about__data">
-                    <div class="lang lang-en">
-                        <p class="about__description"><br><br>
-                            <b>Data Engineer, meaning :</b> <br><br>
-                            - I build Data (ETL/ELT) pipelines <br><br>
-                            - Can contribute to Data Modeling<br><br>
-                            - Promote CI/CD practices for Data pipelines <br><br>
-                            - Mainly develop SQL, python, Shell scripts <br><br>
-                            - Am interested in Modern Data Stack and Cloud Platforms solutions <br>
-                        </p>
-                        <div class="about__buttons">
-                            <a href="mailto:eddaouissam@gmail.com" class="button button--flex">
-                                Request CV <i class="uil uil-envelope button__icon"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="lang lang-fr" style="display:none;">
-                        <p class="about__description"><br><br>
-                            <b>Ingénieur Data, càd :</b> <br><br>
-                            - Je Construis des Data pipelines (ETL/ELT) <br><br>
-                            - Peux contribuer à la Data modélisation<br><br>
-                            - Promeus les pratiques CI/CD pour les Data pipelines <br><br>
-                            - Développe principalement en SQL, Python, Shell <br><br>
-                            - M'intéresse à la Modern Data Stack et aux Solutions/Platforms Cloud <br>
-                        </p>
-                        <div class="about__buttons">
-                            <a href="mailto:eddaouissam@gmail.com" class="button button--flex">
-                                Demander le CV <i class="uil uil-envelope button__icon"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!--==================== SKILLS ====================-->
-        <section class="skills section" id="skills">
-            <h2 class="section__title lang lang-en">Skills</h2>
-            <h2 class="section__title lang lang-fr" style="display:none;">Compétences</h2>
-            <span class="section__subtitle lang lang-en">My technical level</span>
-            <span class="section__subtitle lang lang-fr" style="display:none;">Mon niveau technique</span>
-            <div class="skills__container container grid">
-                <div>
-                    <!-- Programming -->
-                    <div class="skills__content skills__open">
-                        <div class="skills__header">
-                            <i class="uil uil-brackets-curly skills__icon"></i>
-                            <div>
-                                <h1 class="skills__title lang lang-en">Programming</h1>
-                                <h1 class="skills__title lang lang-fr" style="display:none;">Programmation</h1>
-                                <span class="skills__subtitle lang lang-en">Turning ideas into code</span>
-                                <span class="skills__subtitle lang lang-fr" style="display:none;">Transformer les idées en code</span>
-                            </div>
-                            <i class="uil uil-angle-down skills__arrow"></i>
-                        </div>
-                        <div class="skills__list grid">
-                            <div class="skills__data">
-                                <div class="skills__titles">
-                                    <h3 class="skills__name">Python</h3>
-                                </div>
-                                <div class="skills__bar">
-                                    <div class="skills__percentage skills__laravel"></div>
-                                </div>
-                            </div>
-                            <div class="skills__data">
-                                <div class="skills__titles">
-                                    <h3 class="skills__name">SQL</h3>
-                                </div>
-                                <div class="skills__bar">
-                                    <div class="skills__percentage skills__laravel"></div>
-                                </div>
-                            </div>
-                            <div class="skills__data">
-                                <div class="skills__titles">
-                                    <h3 class="skills__name lang lang-en">Scripting for Automation</h3>
-                                    <h3 class="skills__name lang lang-fr" style="display:none;">Scripting for Automation</h3>
-                                </div>
-                                <div class="skills__bar">
-                                    <div class="skills__percentage skills__laravel"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Data Engineering -->
-                    <div class="skills__content skills__close">
-                        <div class="skills__header">
-                            <i class="uil uil-brackets-curly skills__icon"></i>
-                            <div>
-                                <h1 class="skills__title lang lang-en">Data Engineering</h1>
-                                <h1 class="skills__title lang lang-fr" style="display:none;">Ingénierie des données</h1>
-                                <span class="skills__subtitle lang lang-en">Building reliable Data Systems</span>
-                                <span class="skills__subtitle lang lang-fr" style="display:none;">Construire des systèmes Data fiables</span>
-                            </div>
-                            <i class="uil uil-angle-down skills__arrow"></i>
-                        </div>
-                        <div class="skills__list grid">
-                            <div class="skills__data">
-                                <div class="skills__titles">
-                                    <h3 class="skills__name lang lang-en">Data Warehousing - Modern Data Platforms</h3>
-                                    <h3 class="skills__name lang lang-fr" style="display:none;">Data Warehousing - Modern Data Platforms</h3>
-                                </div>
-                                <div class="skills__bar">
-                                    <div class="skills__percentage skills__laravel"></div>
-                                </div>
-                            </div>
-                            <div class="skills__data">
-                                <div class="skills__titles">
-                                    <h3 class="skills__name lang lang-en">Data Modeling - Kimball, Inmon, DataVault</h3>
-                                    <h3 class="skills__name lang lang-fr" style="display:none;">Modélisation des données - Kimball, Inmon, DataVault</h3>
-                                </div>
-                                <div class="skills__bar">
-                                    <div class="skills__percentage skills__laravel"></div>
-                                </div>
-                            </div>
-                            <div class="skills__data">
-                                <div class="skills__titles">
-                                    <h3 class="skills__name lang lang-en">ETL/ELT Processes</h3>
-                                    <h3 class="skills__name lang lang-fr" style="display:none;">Processus ETL/ELT</h3>
-                                </div>
-                                <div class="skills__bar">
-                                    <div class="skills__percentage skills__laravel"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Main Tools & Techs -->
-                    <div class="skills__content skills__close">
-                        <div class="skills__header">
-                            <i class="uil uil-brackets-curly skills__icon"></i>
-                            <div>
-                                <h1 class="skills__title lang lang-en">Main Tools & Techs</h1>
-                                <h1 class="skills__title lang lang-fr" style="display:none;">Outils & Technologies</h1>
-                                <span class="skills__subtitle lang lang-en">Tools I use to deliver results</span>
-                                <span class="skills__subtitle lang lang-fr" style="display:none;">Outils pour livrer des résultats</span>
-                            </div>
-                            <i class="uil uil-angle-down skills__arrow"></i>
-                        </div>
-                        <div class="skills__list grid">
-                            <div class="skills__data">
-                                <div class="skills__titles">
-                                    <h3 class="skills__name">Snowflake - Core & Architect Certified</h3>
-                                </div>
-                                <div class="skills__bar">
-                                    <div class="skills__percentage skills__laravel"></div>
-                                </div>
-                            </div>
-                            <div class="skills__data">
-                                <div class="skills__titles">
-                                    <h3 class="skills__name">dbt (Data Build Tool) - Developer Certified</h3>
-                                </div>
-                                <div class="skills__bar">
-                                    <div class="skills__percentage skills__laravel"></div>
-                                </div>
-                            </div>
-                            <div class="skills__data">
-                                <div class="skills__titles">
-                                    <h3 class="skills__name">Microsoft Fabric - DP-700 Certified</h3>
-                                </div>
-                                <div class="skills__bar">
-                                    <div class="skills__percentage skills__laravel"></div>
-                                </div>
-                            </div>
-                            <div class="skills__data">
-                                <div class="skills__titles">
-                                    <h3 class="skills__name">Git - CI/CD</h3>
-                                </div>
-                                <div class="skills__bar">
-                                    <div class="skills__percentage skills__laravel"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!--==================== QUALIFICATION ====================-->
-        <section class="qualification section">
-            <h2 class="section__title lang lang-en">Qualifications</h2>
-            <h2 class="section__title lang lang-fr" style="display:none;">Qualifications</h2>
-            <div class="section__subtitle lang lang-en">My personal journey</div>
-            <div class="section__subtitle lang lang-fr" style="display:none;">Mon parcours</div>
-            <div class="qualification__container container">
-                <div class="qualification__tabs">
-                    <div class="qualification__button button--flex lang lang-en" data-target="#education">
-                        <i class="uil uil-graduation-cap qualification__icon"></i>
-                        Education
-                    </div>
-                    <div class="qualification__button button--flex lang lang-fr" data-target="#education" style="display:none;">
-                        <i class="uil uil-graduation-cap qualification__icon"></i>
-                        Éducation
-                    </div>
-                    <div class="qualification__button button--flex qualification__active lang lang-en" data-target="#work">
-                        <i class="uil uil-briefcase qualification__icon"></i>
-                        Work Experience
-                    </div>
-                    <div class="qualification__button button--flex qualification__active lang lang-fr" data-target="#work" style="display:none;">
-                        <i class="uil uil-briefcase qualification__icon"></i>
-                        Expérience
-                    </div>
-                </div>
-                <div class="qualification__sections">
-                    <!-- Education -->
-                    <div class="qualification__content" data-content id="education">
-                        <div class="qualification__data">
-                            <div>
-                                <h3 class="qualification__title lang lang-en">Master's degree PSM : Big Data</h3>
-                                <h3 class="qualification__title lang lang-fr" style="display:none;">Master PSM : Big Data</h3>
-                                <span class="qualification__subtitle lang lang-en">Université de Franche-Comté Montbéliard</span>
-                                <span class="qualification__subtitle lang lang-fr" style="display:none;">Université de Franche-Comté Montbéliard</span>
-                                <div class="qualification__calendar">
-                                    <i class="uil uil-calendar-alt"></i>
-                                    2023-2024
-                                </div>
-                            </div>
-                            <div>
-                                <span class="qualification__rounder"></span>
-                                <span class="qualification__line"></span>
-                            </div>
-                        </div>
-                        <div class="qualification__data">
-                            <div></div>
-                            <div>
-                                <span class="qualification__rounder"></span>
-                                <span class="qualification__line"></span>
-                            </div>
-                            <div>
-                                <h3 class="qualification__title lang lang-en">Engineer's Degree : Data Science Cloud Computing</h3>
-                                <h3 class="qualification__title lang lang-fr" style="display:none;">Diplôme d'ingénieur : Data Science Cloud Computing</h3>
-                                <span class="qualification__subtitle">National School of Applied Sciences</span>
-                                <div class="qualification__calendar">
-                                    <i class="uil uil-calendar-alt"></i>
-                                    2019-2024
-                                </div>
-                            </div>
-                        </div>
-                        <div class="qualification__data">
-                            <div>
-                                <h3 class="qualification__title lang lang-en">Baccalaureate in Physical Sciences - with highest honors</h3>
-                                <h3 class="qualification__title lang lang-fr" style="display:none;">Baccalauréat Sciences Physiques - mention très bien</h3>
-                                <span class="qualification__subtitle">Lycée Le Grand Jasmin</span>
-                                <div class="qualification__calendar">
-                                    <i class="uil uil-calendar-alt"></i>
-                                    2018-2019
-                                </div>
-                            </div>
-                            <div>
-                                <span class="qualification__rounder"></span>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Work Experience -->
-                    <div class="qualification__content qualification__active" data-content id="work">
-                        <div class="qualification__data">
-                            <div>
-                                <h3 class="qualification__title lang lang-en">Cloud Data Engineer and Consultant</h3>
-                                <h3 class="qualification__title lang lang-fr" style="display:none;">Ingénieur Data Cloud et Consultant</h3>
-                                <span class="qualification__subtitle">VISEO - France</span>
-                                <div class="qualification__calendar">
-                                    <i class="uil uil-calendar-alt"></i>
-                                    Sep. 2024 - Present
-                                </div>
-                            </div>
-                            <div>
-                                <span class="qualification__rounder"></span>
-                                <span class="qualification__line"></span>
-                            </div>
-                        </div>
-                        <div class="qualification__data">
-                            <div></div>
-                            <div>
-                                <span class="qualification__rounder"></span>
-                                <span class="qualification__line"></span>
-                            </div>
-                            <div>
-                                <h3 class="qualification__title lang lang-en">Cloud Data Engineer</h3>
-                                <h3 class="qualification__title lang lang-fr" style="display:none;">Ingénieur Data Cloud</h3>
-                                <span class="qualification__subtitle">VISEO - France</span>
-                                <div class="qualification__calendar">
-                                    <i class="uil uil-calendar-alt"></i>
-                                    Feb. 2024 - Aug. 2024
-                                </div>
-                            </div>
-                        </div>
-                        <div class="qualification__data">
-                            <div>
-                                <h3 class="qualification__title lang lang-en">BI Developer - Internship</h3>
-                                <h3 class="qualification__title lang lang-fr" style="display:none;">Développeur BI - Stage</h3>
-                                <span class="qualification__subtitle">R.A.D.E.E.O - Morocco</span>
-                                <div class="qualification__calendar">
-                                    <i class="uil uil-calendar-alt"></i>
-                                    Jun. 2024 - Aug. 2024
-                                </div>
-                            </div>
-                            <div>
-                                <span class="qualification__rounder"></span>
-                                <span class="qualification__line"></span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!--==================== ARTICLES ====================-->
-        <section class="articles section" id="articles">
-            <h2 class="section__title lang lang-en">Articles</h2>
-            <h2 class="section__title lang lang-fr" style="display:none;">Articles</h2>
-            <span class="section__subtitle lang lang-en">Writing on Medium, with demo repos</span>
-            <span class="section__subtitle lang lang-fr" style="display:none;">Publications Medium, avec dépôts démo</span>
-            <div class="articles__container container grid">
-
-                <!-- Semantic Views -->
-                <article class="articles__card">
-                    <div class="articles__tags"><span>Snowflake</span><span>dbt</span><span>Semantic Layer</span></div>
-                    <h3 class="articles__title">Snowflake Semantic Views: Utility &amp; Implementation using dbt</h3>
-                    <p class="articles__description lang lang-en">Define metrics, dimensions and relationships once as a native Snowflake semantic view, manage it as a dbt model, and deploy &amp; test it through CI/CD.</p>
-                    <p class="articles__description lang lang-fr" style="display:none;">Définir métriques, dimensions et relations une seule fois dans une semantic view Snowflake native, la gérer comme un modèle dbt, puis la déployer et la tester via CI/CD.</p>
-                    <div class="articles__buttons">
-                        <a href="https://medium.com/@eddaouissam/snowflake-semantic-views-utility-implementation-using-dbt-data-build-tool-bf82aa529caa" target="_blank" rel="noopener" class="button button--flex button--small"><span class="lang lang-en">Read</span><span class="lang lang-fr" style="display:none;">Lire</span> <i class="uil uil-medium-m button__icon"></i></a>
-                        <a href="https://github.com/eddaouissam/demo_snowflake_dbt-v2/tree/feature/experiment-semantic-views-dbt" target="_blank" rel="noopener" class="button button--flex button--small articles__code">Code <i class="uil uil-github-alt button__icon"></i></a>
-                    </div>
-                </article>
-
-                <!-- Iceberg -->
-                <article class="articles__card">
-                    <div class="articles__tags"><span>Snowflake</span><span>dbt</span><span>Apache Iceberg</span></div>
-                    <h3 class="articles__title">Snowflake Apache Iceberg Tables: Utility &amp; Implementation w/ dbt</h3>
-                    <p class="articles__description lang lang-en">Why Iceberg tables matter in Snowflake (open format, interoperability) and how to build and manage them with dbt.</p>
-                    <p class="articles__description lang lang-fr" style="display:none;">L'intérêt des tables Iceberg dans Snowflake (format ouvert, interopérabilité) et comment les construire et les gérer avec dbt.</p>
-                    <div class="articles__buttons">
-                        <a href="https://medium.com/@eddaouissam/snowflake-apache-iceberg-tables-utility-implementation-w-dbt-data-build-tool-ace1fd2079d4" target="_blank" rel="noopener" class="button button--flex button--small"><span class="lang lang-en">Read</span><span class="lang lang-fr" style="display:none;">Lire</span> <i class="uil uil-medium-m button__icon"></i></a>
-                        <a href="https://github.com/eddaouissam/demo_snowflake_dbt-v2/tree/feature/experiment-iceberg-dbt" target="_blank" rel="noopener" class="button button--flex button--small articles__code">Code <i class="uil uil-github-alt button__icon"></i></a>
-                    </div>
-                </article>
-
-                <!-- CI/CD V2 -->
-                <article class="articles__card">
-                    <div class="articles__tags"><span>Snowflake</span><span>dbt</span><span>CI/CD</span></div>
-                    <h3 class="articles__title">CI/CD with Snowflake &amp; dbt V2: Native Integration</h3>
-                    <p class="articles__description lang lang-en">The follow-up to the original CI/CD guide, rebuilt around Snowflake's native dbt integration (dbt Projects on Snowflake).</p>
-                    <p class="articles__description lang lang-fr" style="display:none;">La suite du guide CI/CD original, repensée autour de l'intégration native de dbt dans Snowflake (dbt Projects on Snowflake).</p>
-                    <div class="articles__buttons">
-                        <a href="https://medium.com/@eddaouissam/ci-cd-with-snowflake-dbt-v2-native-integration-246e225b5a46" target="_blank" rel="noopener" class="button button--flex button--small"><span class="lang lang-en">Read</span><span class="lang lang-fr" style="display:none;">Lire</span> <i class="uil uil-medium-m button__icon"></i></a>
-                        <a href="https://github.com/eddaouissam/demo_snowflake_dbt-v2" target="_blank" rel="noopener" class="button button--flex button--small articles__code">Code <i class="uil uil-github-alt button__icon"></i></a>
-                    </div>
-                </article>
-
-                <!-- dbt study guide -->
-                <article class="articles__card">
-                    <div class="articles__tags"><span>dbt</span><span>Certification</span></div>
-                    <h3 class="articles__title">dbt: Study Guides for Certification &amp; Roadmap</h3>
-                    <p class="articles__description lang lang-en">Resources, roadmap and practical advice for passing the dbt Developer certification.</p>
-                    <p class="articles__description lang lang-fr" style="display:none;">Ressources, feuille de route et conseils pratiques pour réussir la certification dbt Developer.</p>
-                    <div class="articles__buttons">
-                        <a href="https://medium.com/@eddaouissam/dbt-study-guides-for-certification-and-top-councels-899e5f73d4be" target="_blank" rel="noopener" class="button button--flex button--small"><span class="lang lang-en">Read</span><span class="lang lang-fr" style="display:none;">Lire</span> <i class="uil uil-medium-m button__icon"></i></a>
-                    </div>
-                </article>
-
-                <!-- CI/CD V1 -->
-                <article class="articles__card">
-                    <div class="articles__tags"><span>Snowflake</span><span>dbt</span><span>CI/CD</span></div>
-                    <h3 class="articles__title">CI/CD with Snowflake &amp; dbt: Data on Steroids</h3>
-                    <p class="articles__description lang lang-en">A comprehensive, demo-driven guide to automating dbt deployments on Snowflake with a CI/CD pipeline.</p>
-                    <p class="articles__description lang lang-fr" style="display:none;">Un guide complet, démo à l'appui, pour automatiser les déploiements dbt sur Snowflake avec un pipeline CI/CD.</p>
-                    <div class="articles__buttons">
-                        <a href="https://medium.com/@eddaouissam/ci-cd-with-snowflake-dbt-data-on-steroids-df6aef5b07d6" target="_blank" rel="noopener" class="button button--flex button--small"><span class="lang lang-en">Read</span><span class="lang lang-fr" style="display:none;">Lire</span> <i class="uil uil-medium-m button__icon"></i></a>
-                        <a href="https://github.com/eddaouissam/demo_snowflake_dbt" target="_blank" rel="noopener" class="button button--flex button--small articles__code">Code <i class="uil uil-github-alt button__icon"></i></a>
-                    </div>
-                </article>
-
-                <!-- Snowflake Demo Project -->
-                <article class="articles__card">
-                    <div class="articles__tags"><span>Snowflake</span><span>IaC</span><span>CI/CD</span><span>DataVault</span></div>
-                    <h3 class="articles__title">Snowflake Demo Project</h3>
-                    <p class="articles__description lang lang-en">Hands-on demo with Snowflake Data Cloud: Infra as Code, CI/CD, data loading, modeling (DataVault), and analytics.</p>
-                    <p class="articles__description lang lang-fr" style="display:none;">Démo pratique avec Snowflake Data Cloud : Infra as Code, CI/CD, chargement de données, modélisation (DataVault) et analytique.</p>
-                    <div class="articles__buttons">
-                        <a href="https://github.com/eddaouissam/snowflake-demo" target="_blank" rel="noopener" class="button button--flex button--small articles__code">Code <i class="uil uil-github-alt button__icon"></i></a>
-                    </div>
-                </article>
-
-            </div>
-        </section>
-
-        <!--==================== CONTACT ME ====================-->
-        <section class="contact section" id="contact">
-            <h2 class="section__title lang lang-en">Contact Me</h2>
-            <h2 class="section__title lang lang-fr" style="display:none;">Contact</h2>
-            <span class="section__subtitle lang lang-en">Get in touch</span>
-            <span class="section__subtitle lang lang-fr" style="display:none;">Entrer en contact</span>
-            <div class="contact__container container grid">
-                <div>
-                    <div class="contact__information">
-                        <i class="uil uil-phone contact__icon"></i>
-                        <div>
-                            <h3 class="contact__title lang lang-en">Call Me</h3>
-                            <h3 class="contact__title lang lang-fr" style="display:none;">Téléphone</h3>
-                            <span class="contact__subtitle">+33 7 58 82 63 84</span>
-                        </div>
-                    </div>
-                    <div class="contact__information">
-                        <i class="uil uil-envelope contact__icon"></i>
-                        <div>
-                            <h3 class="contact__title lang lang-en">Email</h3>
-                            <h3 class="contact__title lang lang-fr" style="display:none;">Email</h3>
-                            <span class="contact__subtitle">eddaouissam@gmail.com</span>
-                        </div>
-                    </div>
-                    <div class="contact__information">
-                        <i class="uil uil-map-marker contact__icon"></i>
-                        <div>
-                            <h3 class="contact__title lang lang-en">Location</h3>
-                            <h3 class="contact__title lang lang-fr" style="display:none;">Localisation</h3>
-                            <span class="contact__subtitle">France</span>
-                        </div>
-                    </div>
-                    <form action="https://formsubmit.co/eddaouissam@gmail.com" method="POST" class="contact__form grid">
-                        <div class="contact__inputs grid">
-                            <div class="contact__content">
-                                <label for="name" class="contact__label lang lang-en">Name</label>
-                                <label for="name" class="contact__label lang lang-fr" style="display:none;">Nom</label>
-                                <input type="text" id="name" name="name" class="contact__input" required>
-                            </div>
-                            <div class="contact__content">
-                                <label for="email" class="contact__label lang lang-en">Email</label>
-                                <label for="email" class="contact__label lang lang-fr" style="display:none;">Email</label>
-                                <input type="email" id="email" name="email" class="contact__input" required>
-                            </div>
-                        </div>
-                        <div class="contact__content">
-                            <label for="message-contact" class="contact__label lang lang-en">Message</label>
-                            <label for="message-contact" class="contact__label lang lang-fr" style="display:none;">Message</label>
-                            <textarea name="message" cols="0" rows="7" id="message-contact" class="contact__input" required></textarea>
-                        </div>
-                        <div>
-                            <button type="submit" class="button button--flex lang lang-en">
-                                Send Message <i class="uil uil-message button__icon"></i>
-                            </button>
-                            <button type="submit" class="button button--flex lang lang-fr" style="display:none;">
-                                Envoyer <i class="uil uil-message button__icon"></i>
-                            </button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!--==================== FOOTER ====================-->
-    <footer class="footer">
-        <div class="footer__bg">
-            <div class="footer__container container grid">
-                <div>
-                    <h1 class="footer__title">ED-DAOU Issam</h1>
-                    <span class="footer__subtitle"></span>
-                </div>
-                <ul class="footer__links">
-                    <li></li>
-                    <li>
-                        <a href="#contact" class="footer__link lang lang-en">Contact Me</a>
-                        <a href="#contact" class="footer__link lang lang-fr" style="display:none;">Contact</a>
-                    </li>
-                </ul>
-                <div class="footer__socials">
-                    <a href="https://www.facebook.com/" class="footer__social" target="_blank">
-                        <i class="uil uil-facebook-f"></i>
-                    </a>
-                    <a href="https://twitter.com/IEddaou" target="_blank" class="footer__social">
-                        <i class="uil uil-twitter"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/m’hamed-issam-ed-daou-045674211/" target="_blank" class="footer__social">
-                        <i class="uil uil-linkedin-alt"></i>
-                    </a>
-                </div>
-            </div>
-            <p class="footer__copy">&#169; M'hamed Issam Ed-Daou. All rights reserved.</p>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div class="intro">
+          <p class="prompt"><code>issam@portfolio:~$ echo "<span lang="en">Hello</span><span lang="fr">Bonjour</span>"</code></p>
+          <h1>Issam Ed-Daou</h1>
+          <p class="lead" lang="en">Cloud data engineer and consultant at VISEO, France. I build data pipelines on Snowflake and dbt, and ship them through CI/CD.</p><p class="lead" lang="fr">Ingénieur data cloud et consultant chez VISEO, en France. Je construis des pipelines de données sur Snowflake et dbt, et je les livre en CI/CD.</p>
+          <p class="cta">
+            <a class="btn" href="mailto:eddaouissam@gmail.com?subject=CV"><span lang="en">Request my CV</span><span lang="fr">Demander mon CV</span></a>
+            <a class="btn ghost" href="#articles"><span lang="en">See my work</span><span lang="fr">Voir mes travaux</span></a>
+          </p>
+          <p class="social"><a href="https://www.linkedin.com/in/m%E2%80%99hamed-issam-ed-daou-045674211/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/eddaouissam" target="_blank" rel="noopener">GitHub</a><a href="https://medium.com/@eddaouissam" target="_blank" rel="noopener">Medium</a></p>
         </div>
-    </footer>
+        <img class="portrait" src="assets/img/about.webp" alt="Issam Ed-Daou" width="500" height="478" fetchpriority="high">
+      </div>
+    </section>
 
-    <!--==================== SCROLL TOP ====================-->
-    <a href="" class="scrollup" id="scroll-up">
-        <i class="uil uil-arrow-up scroll__icon"></i>
-    </a>
+    <section class="certs" aria-labelledby="certs-title">
+      <div class="wrap">
+        <h2 id="certs-title"><span lang="en">Certified</span><span lang="fr">Certifié</span></h2>
+        <ul>
+        <li><b>Snowflake</b> Core</li>
+        <li><b>Snowflake</b> Architect</li>
+        <li><b>dbt</b> Developer</li>
+        <li><b>Microsoft Fabric</b> DP-700</li>
+        </ul>
+      </div>
+    </section>
 
-    <!--==================== MAIN JS ====================-->
-    <script src="assets/js/main.js"></script>
-    <!-- Language Switcher Script -->
-    <script>
-    const enBtn = document.getElementById('lang-en');
-    const frBtn = document.getElementById('lang-fr');
-    function setLang(lang) {
-        document.querySelectorAll('.lang').forEach(el => el.style.display = 'none');
-        document.querySelectorAll('.lang-' + lang).forEach(el => el.style.display = '');
-        localStorage.setItem('portfolio-lang', lang);
-    }
-    enBtn.onclick = () => setLang('en');
-    frBtn.onclick = () => setLang('fr');
-    setLang(localStorage.getItem('portfolio-lang') || 'en');
-    </script>
+    <section id="about">
+      <div class="wrap">
+        <h2><span lang="en">What I do</span><span lang="fr">Ce que je fais</span></h2>
+        <p class="big" lang="en">I build ETL and ELT pipelines, contribute to data modeling, and bring CI/CD practices to data teams. Most days that means SQL, Python and shell scripts. I follow the modern data stack closely, and explore cloud, DevOps and AI.</p><p class="big" lang="fr">Je construis des pipelines ETL et ELT, je contribue à la modélisation et j’apporte les pratiques CI/CD aux équipes data. Au quotidien : SQL, Python et scripts shell. Je suis de près la modern data stack, et j’explore le cloud, le DevOps et l’IA.</p>
+        <div class="skills">
+        <div>
+          <h3><span lang="en">Programming</span><span lang="fr">Programmation</span></h3>
+          <ul><li>Python</li><li>SQL</li><li><span lang="en">Shell scripting for automation</span><span lang="fr">Scripts shell pour l’automatisation</span></li></ul>
+        </div>
+        <div>
+          <h3><span lang="en">Data engineering</span><span lang="fr">Ingénierie des données</span></h3>
+          <ul><li><span lang="en">ETL and ELT pipelines</span><span lang="fr">Pipelines ETL et ELT</span></li><li><span lang="en">Data warehousing on modern data platforms</span><span lang="fr">Data warehousing sur plateformes modernes</span></li><li><span lang="en">Data modeling: Kimball, Inmon, Data Vault</span><span lang="fr">Modélisation : Kimball, Inmon, Data Vault</span></li></ul>
+        </div>
+        <div>
+          <h3><span lang="en">Tools</span><span lang="fr">Outils</span></h3>
+          <ul><li>Snowflake</li><li>dbt</li><li>Microsoft Fabric</li><li><span lang="en">Git and CI/CD</span><span lang="fr">Git et CI/CD</span></li></ul>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lineage" id="articles">
+      <div class="wrap">
+        <h2><span lang="en">One metric, from CSV to report</span><span lang="fr">Une métrique, du CSV au rapport</span></h2>
+        <p lang="en">This is the real model lineage of my open demo project. dbt runs natively in Snowflake, every pull request is tested, and every merge deploys to production. Select a model to trace it.</p><p lang="fr">Voici le vrai lineage des modèles de mon projet de démo public. dbt tourne nativement dans Snowflake, chaque pull request est testée et chaque merge part en production. Sélectionnez un modèle pour le suivre.</p>
+        <div class="graph" id="graph">
+          <svg aria-hidden="true"></svg>
+          <button type="button" class="node seed" id="n-raw_customers" data-deps="" aria-pressed="false" style="--x:0;--y:0;--mx:0;--my:0"><code>raw_<wbr>customers</code><small><span lang="en">CSV seed</span><span lang="fr">Seed CSV</span></small></button>
+          <button type="button" class="node seed" id="n-raw_orders" data-deps="" aria-pressed="false" style="--x:0;--y:1;--mx:1;--my:0"><code>raw_<wbr>orders</code><small><span lang="en">CSV seed</span><span lang="fr">Seed CSV</span></small></button>
+          <button type="button" class="node view" id="n-stg_customers" data-deps="raw_customers" aria-pressed="false" style="--x:1;--y:0;--mx:0;--my:1"><code>stg_<wbr>customers</code><small><span lang="en">View</span><span lang="fr">Vue</span></small></button>
+          <button type="button" class="node view" id="n-stg_orders" data-deps="raw_orders" aria-pressed="false" style="--x:1;--y:1;--mx:1;--my:1"><code>stg_<wbr>orders</code><small><span lang="en">View</span><span lang="fr">Vue</span></small></button>
+          <button type="button" class="node iceberg" id="n-dim_customers" data-deps="stg_customers" aria-pressed="false" style="--x:2;--y:0;--mx:0;--my:2"><code>dim_<wbr>customers</code><small><span lang="en">Iceberg table</span><span lang="fr">Table Iceberg</span></small></button>
+          <button type="button" class="node iceberg" id="n-fct_orders" data-deps="stg_orders" aria-pressed="false" style="--x:2;--y:1;--mx:1;--my:2"><code>fct_<wbr>orders</code><small><span lang="en">Iceberg table</span><span lang="fr">Table Iceberg</span></small></button>
+          <button type="button" class="node semantic" id="n-sem_orders" data-deps="dim_customers fct_orders" aria-pressed="true" style="--x:3;--y:0;--mx:0;--my:3"><code>sem_<wbr>orders</code><small><span>Semantic view</span></small></button>
+          <button type="button" class="node iceberg" id="n-fct_daily_revenue" data-deps="fct_orders" aria-pressed="false" style="--x:3;--y:1;--mx:1;--my:3"><code>fct_<wbr>daily_<wbr>revenue</code><small><span lang="en">Iceberg table</span><span lang="fr">Table Iceberg</span></small></button>
+          <button type="button" class="node iceberg" id="n-rpt_revenue_by_region" data-deps="sem_orders" aria-pressed="false" style="--x:4;--y:0;--mx:0;--my:4"><code>rpt_<wbr>revenue_<wbr>by_<wbr>region</code><small><span lang="en">Iceberg table</span><span lang="fr">Table Iceberg</span></small></button>
+        </div>
+        <div class="detail" aria-live="polite">
+          <p data-for="n-raw_customers" hidden><code>raw_customers</code> <span lang="en">Demo customers, versioned as a CSV in the repo so anyone can run the project.</span><span lang="fr">Clients de démo, versionnés en CSV dans le dépôt : chacun peut lancer le projet.</span></p>
+          <p data-for="n-raw_orders" hidden><code>raw_orders</code> <span lang="en">Demo orders, versioned as a CSV in the repo.</span><span lang="fr">Commandes de démo, versionnées en CSV dans le dépôt.</span></p>
+          <p data-for="n-stg_customers" hidden><code>stg_customers</code> <span lang="en">Light cleaning: regions in upper case, sign-up dates cast to real dates.</span><span lang="fr">Nettoyage léger : régions en majuscules, dates d’inscription typées.</span></p>
+          <p data-for="n-stg_orders" hidden><code>stg_orders</code> <span lang="en">Light cleaning: typed dates and amounts, order status in lower case.</span><span lang="fr">Nettoyage léger : dates et montants typés, statuts en minuscules.</span></p>
+          <p data-for="n-dim_customers" hidden><code>dim_customers</code> <span lang="en">One row per customer, stored as an open Apache Iceberg table.</span><span lang="fr">Une ligne par client, stockée dans une table ouverte Apache Iceberg.</span></p>
+          <p data-for="n-fct_orders" hidden><code>fct_orders</code> <span lang="en">One row per order. Only completed orders count as revenue.</span><span lang="fr">Une ligne par commande. Seules les commandes terminées comptent dans le chiffre d’affaires.</span></p>
+          <p data-for="n-sem_orders"><code>sem_orders</code> <span lang="en">A native Snowflake semantic view, managed as a dbt model. Revenue is defined once here, for SQL, BI tools and AI agents alike.</span><span lang="fr">Une semantic view Snowflake native, gérée comme un modèle dbt. Le chiffre d’affaires y est défini une seule fois, pour le SQL, la BI et les agents IA.</span></p>
+          <p data-for="n-fct_daily_revenue" hidden><code>fct_daily_revenue</code> <span lang="en">Revenue per day, updated incrementally with a MERGE on Iceberg.</span><span lang="fr">Chiffre d’affaires par jour, mis à jour en incrémental avec un MERGE sur Iceberg.</span></p>
+          <p data-for="n-rpt_revenue_by_region" hidden><code>rpt_revenue_by_region</code> <span lang="en">A report that queries the semantic view, so no metric is ever recalculated by hand.</span><span lang="fr">Un rapport qui interroge la semantic view : aucune métrique n’est recalculée à la main.</span></p>
+        </div>
+        <a class="btn" href="https://github.com/eddaouissam/demo_snowflake_dbt-v2" target="_blank" rel="noopener"><span lang="en">Open the project on GitHub</span><span lang="fr">Voir le projet sur GitHub</span></a>
+      </div>
+    </section>
+
+    <section class="articles">
+      <div class="wrap">
+        <h2><span lang="en">Articles and demos</span><span lang="fr">Articles et démos</span></h2>
+        <ul>
+        <li>
+          <span class="when">2026</span>
+          <div><h3>Snowflake Semantic Views: utility and implementation using dbt</h3><p lang="en">Define metrics, dimensions and relationships once as a native Snowflake semantic view, manage it as a dbt model, then deploy and test it through CI/CD.</p><p lang="fr">Définir métriques, dimensions et relations une seule fois dans une semantic view Snowflake native, la gérer comme un modèle dbt, puis la déployer et la tester via CI/CD.</p></div>
+          <div class="links"><a href="https://medium.com/@eddaouissam/snowflake-semantic-views-utility-implementation-using-dbt-data-build-tool-bf82aa529caa" target="_blank" rel="noopener"><span lang="en">Read</span><span lang="fr">Lire</span><span class="sr">: Snowflake Semantic Views: utility and implementation using dbt</span></a><a href="https://github.com/eddaouissam/demo_snowflake_dbt-v2/tree/feature/experiment-semantic-views-dbt" target="_blank" rel="noopener"><span>Code</span><span class="sr">: Snowflake Semantic Views: utility and implementation using dbt</span></a></div>
+        </li>
+        <li>
+          <span class="when">2026</span>
+          <div><h3>Snowflake Apache Iceberg Tables: utility and implementation with dbt</h3><p lang="en">Why Iceberg tables matter in Snowflake (open format, interoperability) and how to build and manage them with dbt.</p><p lang="fr">L’intérêt des tables Iceberg dans Snowflake (format ouvert, interopérabilité) et comment les construire et les gérer avec dbt.</p></div>
+          <div class="links"><a href="https://medium.com/@eddaouissam/snowflake-apache-iceberg-tables-utility-implementation-w-dbt-data-build-tool-ace1fd2079d4" target="_blank" rel="noopener"><span lang="en">Read</span><span lang="fr">Lire</span><span class="sr">: Snowflake Apache Iceberg Tables: utility and implementation with dbt</span></a><a href="https://github.com/eddaouissam/demo_snowflake_dbt-v2/tree/feature/experiment-iceberg-dbt" target="_blank" rel="noopener"><span>Code</span><span class="sr">: Snowflake Apache Iceberg Tables: utility and implementation with dbt</span></a></div>
+        </li>
+        <li>
+          <span class="when">2026</span>
+          <div><h3>CI/CD with Snowflake and dbt V2: native integration</h3><p lang="en">The follow-up to the original guide. dbt runs entirely inside Snowflake, and Snowflake Tasks replace the GitHub Actions schedule.</p><p lang="fr">La suite du guide original. dbt tourne entièrement dans Snowflake, et les Snowflake Tasks remplacent la planification GitHub Actions.</p></div>
+          <div class="links"><a href="https://medium.com/@eddaouissam/ci-cd-with-snowflake-dbt-v2-native-integration-246e225b5a46" target="_blank" rel="noopener"><span lang="en">Read</span><span lang="fr">Lire</span><span class="sr">: CI/CD with Snowflake and dbt V2: native integration</span></a><a href="https://github.com/eddaouissam/demo_snowflake_dbt-v2" target="_blank" rel="noopener"><span>Code</span><span class="sr">: CI/CD with Snowflake and dbt V2: native integration</span></a></div>
+        </li>
+        <li>
+          <span class="when">2025</span>
+          <div><h3>dbt: study guides for certification and roadmap</h3><p lang="en">Resources, a roadmap and practical advice for passing the dbt Developer certification.</p><p lang="fr">Ressources, feuille de route et conseils pratiques pour réussir la certification dbt Developer.</p></div>
+          <div class="links"><a href="https://medium.com/@eddaouissam/dbt-study-guides-for-certification-and-top-councels-899e5f73d4be" target="_blank" rel="noopener"><span lang="en">Read</span><span lang="fr">Lire</span><span class="sr">: dbt: study guides for certification and roadmap</span></a></div>
+        </li>
+        <li>
+          <span class="when">2024</span>
+          <div><h3>CI/CD with Snowflake and dbt: Data on Steroids</h3><p lang="en">A demo-driven guide to automating dbt deployments on Snowflake with a CI/CD pipeline.</p><p lang="fr">Un guide, démo à l’appui, pour automatiser les déploiements dbt sur Snowflake avec un pipeline CI/CD.</p></div>
+          <div class="links"><a href="https://medium.com/@eddaouissam/ci-cd-with-snowflake-dbt-data-on-steroids-df6aef5b07d6" target="_blank" rel="noopener"><span lang="en">Read</span><span lang="fr">Lire</span><span class="sr">: CI/CD with Snowflake and dbt: Data on Steroids</span></a><a href="https://github.com/eddaouissam/demo_snowflake_dbt" target="_blank" rel="noopener"><span>Code</span><span class="sr">: CI/CD with Snowflake and dbt: Data on Steroids</span></a></div>
+        </li>
+        <li>
+          <span class="when"><span lang="en">Demo</span><span lang="fr">Démo</span></span>
+          <div><h3>Snowflake Demo Project</h3><p lang="en">Snowflake end to end: infrastructure as code with Terraform, CI/CD, data loading, Data Vault modeling and analytics.</p><p lang="fr">Snowflake de bout en bout : infrastructure as code avec Terraform, CI/CD, chargement, modélisation Data Vault et analytique.</p></div>
+          <div class="links"><a href="https://github.com/eddaouissam/snowflake-demo" target="_blank" rel="noopener"><span>Code</span><span class="sr">: Snowflake Demo Project</span></a></div>
+        </li>
+        </ul>
+        <p><a href="https://medium.com/@eddaouissam" target="_blank" rel="noopener"><span lang="en">All my articles on Medium</span><span lang="fr">Tous mes articles sur Medium</span></a></p>
+      </div>
+    </section>
+
+    <section class="path" id="experience">
+      <div class="wrap">
+        <h2><span lang="en">Experience and education</span><span lang="fr">Expérience et formation</span></h2>
+        <div class="cols">
+          <div>
+          <h3><span lang="en">Work</span><span lang="fr">Expérience</span></h3>
+          <ul>
+          <li><span class="when"><span lang="en">Sep 2024 – present</span><span lang="fr">Sept. 2024 – aujourd’hui</span></span><h4><span lang="en">Cloud Data Engineer and Consultant</span><span lang="fr">Ingénieur Data Cloud et Consultant</span></h4><p><span>VISEO, France</span></p></li>
+          <li><span class="when"><span lang="en">Feb – Aug 2024</span><span lang="fr">Févr. – août 2024</span></span><h4><span lang="en">Cloud Data Engineer</span><span lang="fr">Ingénieur Data Cloud</span></h4><p><span>VISEO, France</span></p></li>
+          <li><span class="when"><span lang="en">Jun – Aug 2024</span><span lang="fr">Juin – août 2024</span></span><h4><span lang="en">BI Developer, internship</span><span lang="fr">Développeur BI, stage</span></h4><p><span lang="en">R.A.D.E.E.O, Morocco</span><span lang="fr">R.A.D.E.E.O, Maroc</span></p></li>
+          </ul>
+          </div>
+          <div>
+          <h3><span lang="en">Education</span><span lang="fr">Formation</span></h3>
+          <ul>
+          <li><span class="when"><span>2023 – 2024</span></span><h4><span lang="en">Master’s degree PSM, Big Data</span><span lang="fr">Master PSM, Big Data</span></h4><p><span>Université de Franche-Comté, Montbéliard</span></p></li>
+          <li><span class="when"><span>2019 – 2024</span></span><h4><span lang="en">Engineer’s degree, Data Science and Cloud Computing</span><span lang="fr">Diplôme d’ingénieur, Data Science et Cloud Computing</span></h4><p><span lang="en">National School of Applied Sciences</span><span lang="fr">École nationale des sciences appliquées</span></p></li>
+          <li><span class="when"><span>2018 – 2019</span></span><h4><span lang="en">Baccalaureate in Physical Sciences, highest honors</span><span lang="fr">Baccalauréat Sciences Physiques, mention très bien</span></h4><p><span>Lycée Le Grand Jasmin</span></p></li>
+          </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap cols">
+        <div>
+          <h2><span lang="en">Let’s talk data</span><span lang="fr">Parlons data</span></h2>
+          <p><a href="mailto:eddaouissam@gmail.com">eddaouissam@gmail.com</a></p>
+          <p><a href="tel:+33758826384">+33 7 58 82 63 84</a></p>
+          <p>France</p>
+        </div>
+        <form action="https://formsubmit.co/eddaouissam@gmail.com" method="POST">
+          <label for="name"><span lang="en">Name</span><span lang="fr">Nom</span></label>
+          <input type="text" id="name" name="name" autocomplete="name" required>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+          <button class="btn" type="submit"><span lang="en">Send message</span><span lang="fr">Envoyer</span></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© M’hamed Issam Ed-Daou</p>
+      <p class="social"><a href="https://www.linkedin.com/in/m%E2%80%99hamed-issam-ed-daou-045674211/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/eddaouissam" target="_blank" rel="noopener">GitHub</a><a href="https://medium.com/@eddaouissam" target="_blank" rel="noopener">Medium</a><a href="https://twitter.com/IEddaou" target="_blank" rel="noopener">X</a></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
-
