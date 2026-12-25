@@ -57,7 +57,7 @@ const edges = nodes.flatMap(to => to.dataset.deps.split(' ').filter(Boolean).map
 }));
 
 function drawEdges() {
-  const vertical = matchMedia('(max-width: 860px)').matches;
+  const vertical = matchMedia('(max-width: 920px)').matches;
   for (const { from, to, path } of edges) {
     if (vertical) {
       const x1 = from.offsetLeft + from.offsetWidth / 2, y1 = from.offsetTop + from.offsetHeight;
